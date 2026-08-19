@@ -1,0 +1,113 @@
+.messengers {
+    width: 100%;
+}
+
+.messengers__grid {
+    display: grid;
+
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.messenger-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 86px;
+
+    padding: 17px;
+    gap: 14px;
+
+    border: 1px solid #242833;
+    border-radius: 12px;
+
+    background:
+            linear-gradient(
+                    145deg,
+                    #171a21,
+                    #14171d
+            );
+
+    box-shadow:
+            0 2px 8px rgba(0, 0, 0, 0.08);
+
+    transition:
+            border-color 0.18s ease,
+            background-color 0.18s ease,
+            transform 0.18s ease;
+}
+
+.messenger-card:hover {
+    border-color: #303541;
+
+    background:
+            linear-gradient(
+                    145deg,
+                    #1a1d25,
+                    #161920
+            );
+
+    transform: translateY(-1px);
+}
+
+.messenger-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.messenger-card__icon--telegram {
+    background: #229ed9;
+}
+
+.messenger-card__icon--discord {
+    background: #5865f2;
+}
+
+.messenger-card__icon--whatsapp {
+    background: #25d366;
+}
+
+.messenger-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.messenger-card__title {
+    margin: 0 0 4px;
+
+    color: #e9ebef;
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.messenger-card__status {
+    margin: 0;
+
+    color: #626875;
+
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .messengers__grid {
+        grid-template-columns: 1fr;
+    }
+}

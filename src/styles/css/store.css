@@ -1,0 +1,119 @@
+.store {
+    width: 100%;
+}
+
+.store__card {
+    position: relative;
+
+    max-width: 680px;
+
+    padding: 28px;
+
+    border: 1px solid #282c37;
+    border-radius: 14px;
+
+    background:
+            linear-gradient(
+                    145deg,
+                    #181b23,
+                    #14171d
+            );
+
+    box-shadow:
+            0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.store__badge {
+    display: inline-flex;
+    align-items: center;
+
+    height: 22px;
+
+    padding: 0 8px;
+
+    border-radius: 6px;
+
+    background: rgba(113, 103, 255, 0.14);
+
+    color: #918aff;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+}
+
+.store__title {
+    margin: 17px 0 7px;
+
+    color: #f1f2f5;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    letter-spacing: -0.4px;
+}
+
+.store__description {
+    margin: 0;
+
+    max-width: 500px;
+
+    color: #747a87;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+.store__price {
+    display: flex;
+    align-items: baseline;
+
+    gap: 6px;
+
+    margin: 25px 0;
+}
+
+.store__price-value {
+    color: #ffffff;
+
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.store__price-period {
+    color: #666c78;
+
+    font-size: 12px;
+}
+
+.store__token {
+    margin-top: 30px;
+
+    padding-top: 23px;
+
+    border-top: 1px solid #252934;
+}
+
+.store__token-title {
+    margin: 0 0 5px;
+
+    color: #e3e5e9;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.store__token-description {
+    margin: 0 0 14px;
+
+    color: #686e7a;
+
+    font-size: 11px;
+}
+
+.store__token-form {
+    display: flex;
+    gap: 8px;
+}

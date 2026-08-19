@@ -1,0 +1,60 @@
+.settings {
+    width: 100%;
+}
+
+.settings__list {
+    display: flex;
+    flex-direction: column;
+
+    max-width: 820px;
+
+    gap: 8px;
+}
+
+.settings__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 17px 18px;
+
+    border: 1px solid #242833;
+    border-radius: 11px;
+
+    background: #15181f;
+
+    transition:
+            border-color 0.15s ease,
+            background-color 0.15s ease;
+}
+
+.settings__item:hover {
+    border-color: #303541;
+
+    background: #181b22;
+}
+
+.settings__info {
+    min-width: 0;
+}
+
+.settings__title {
+    margin: 0 0 5px;
+
+    color: #e3e5e9;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settings__description {
+    margin: 0;
+
+    color: #676d79;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}

@@ -1,0 +1,292 @@
+.agent-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 340px;
+    min-width: 340px;
+    height: 100%;
+
+    border-left: 1px solid #242833;
+
+    background: #111319;
+}
+
+.agent-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #242833;
+}
+
+.agent-panel__eyebrow {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #7167ff;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.agent-panel__title {
+    margin: 0;
+
+    color: #f1f2f5;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.agent-panel__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid #353a47;
+    border-radius: 8px;
+
+    background: #191c24;
+
+    color: #8c83ff;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.agent-panel__context {
+    padding: 16px;
+
+    border-bottom: 1px solid #242833;
+}
+
+.agent-panel__context-header {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    color: #777e8d;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.agent-panel__context-header span:last-child {
+    color: #55b8e9;
+}
+
+.agent-panel__chat {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    max-height: 190px;
+
+    overflow-y: auto;
+}
+
+.agent-panel__message {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 10px 11px;
+
+    border-radius: 8px;
+
+    background: #181b22;
+}
+
+.agent-panel__message-role {
+    color: #7167ff;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.agent-panel__message-text {
+    color: #d8dae0;
+
+    font-size: 11px;
+
+    line-height: 1.45;
+}
+
+.agent-panel__empty {
+    color: #565d6b;
+
+    font-size: 11px;
+}
+
+.agent-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    padding: 14px 16px;
+}
+
+.agent-panel__quick-action {
+    padding: 7px 9px;
+
+    border: 1px solid #2a2f3a;
+    border-radius: 7px;
+
+    background: #171a21;
+    color: #9da3b0;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition:
+            background 0.15s ease,
+            border-color 0.15s ease,
+            color 0.15s ease;
+}
+
+.agent-panel__quick-action:hover {
+    border-color: #7167ff;
+
+    background: #1b1d28;
+
+    color: #d7d9e0;
+}
+
+.agent-panel__input {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 0 16px 16px;
+}
+
+.agent-panel__input textarea {
+    width: 100%;
+
+    min-height: 90px;
+
+    resize: vertical;
+
+    padding: 10px;
+
+    border: 1px solid #2a2f3a;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #0f1116;
+    color: #e5e7eb;
+
+    font-family: inherit;
+    font-size: 11px;
+
+    line-height: 1.45;
+}
+
+.agent-panel__input textarea::placeholder {
+    color: #505663;
+}
+
+.agent-panel__input textarea:focus {
+    border-color: #7167ff;
+}
+
+.agent-panel__submit {
+    height: 36px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: #7167ff;
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.agent-panel__submit:hover:not(:disabled) {
+    background: #8178ff;
+}
+
+.agent-panel__submit:disabled {
+    opacity: 0.45;
+
+    cursor: default;
+}
+
+.agent-panel__result {
+    margin: 0 16px 16px;
+    padding: 12px;
+
+    border: 1px solid #292e39;
+    border-radius: 8px;
+
+    background: #171a21;
+}
+
+.agent-panel__result-title {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #8d93a0;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.agent-panel__result-text {
+    color: #dfe1e6;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+}
+
+.agent-panel__result-text--error {
+    color: #ef7777;
+}
+
+.agent-panel__copy {
+    margin-top: 10px;
+
+    padding: 6px 9px;
+
+    border: 1px solid #303542;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #9da3b0;
+
+    font-size: 9px;
+
+    cursor: pointer;
+}
+
+.agent-panel__copy:hover {
+    color: #fff;
+}
