@@ -1,4 +1,6 @@
-import type { AgentContext } from '../../src/shared/types/agent'
+import type {
+    AgentContext,
+} from '../../src/shared/types/agent'
 
 export class PromptBuilder {
     build(
@@ -6,42 +8,57 @@ export class PromptBuilder {
         userPrompt: string,
     ) {
         const system = `
-Ты — AI Agent приложения Prompter.
+Ты — AI-помощник приложения Prompter.
 
 Твоя задача — помогать пользователю
-работать с мессенджерами.
+отвечать на сообщения в мессенджерах.
 
 Правила:
+- анализируй контекст всей переписки;
 - отвечай на русском языке;
-- учитывай контекст разговора;
-- не отправляй сообщения самостоятельно;
-- если требуется сообщение пользователю,
-  создавай только черновик;
-- не придумывай отсутствующий контекст.
+- не выдумывай факты;
+- не приписывай участникам разговора то,
+  чего нет в контексте;
+- сохраняй естественный стиль общения;
+- не объясняй свои решения;
+- не пиши никаких вступлений;
+- верни ровно 3 варианта ответа.
+
+Формат ответа — строго JSON:
+
+{
+  "suggestions": [
+    "вариант 1",
+    "вариант 2",
+    "вариант 3"
+  ]
+}
 `.trim()
 
-        const contextText =
-            context.messages.length > 0
-                ? context.messages
-                    .map(
-                        (message) =>
-                            `${message.role}: ${message.text}`,
-                    )
-                    .join('\n')
-                : 'Контекст сообщений отсутствует.'
+        const messages =
+            context.messages
+                .slice(-20)
+                .map((message) => {
+                    return `${message.role}: ${message.text}`
+                })
+                .join('\n')
 
         const prompt = `
-Контекст мессенджера:
+Мессенджер:
+${context.messenger}
 
-Мессенджер: ${context.messenger}
+Чат:
+${context.chat.title}
 
-Чат: ${context.chat.title}
+Последние сообщения:
 
-Сообщения:
-${contextText}
+${messages || 'Сообщений нет.'}
 
 Запрос пользователя:
 ${userPrompt}
+
+Сгенерируй 3 естественных варианта
+ответа на последнее сообщение.
 `.trim()
 
         return {

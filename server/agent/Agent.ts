@@ -34,10 +34,57 @@ export class Agent {
                 modelRequest,
             )
 
+        const suggestions =
+            this.parseSuggestions(
+                response.text,
+            )
+
         return {
-            text: response.text,
+            suggestions,
             remainingRequests:
                 remainingRequests - 1,
         }
+    }
+
+    private parseSuggestions(
+        text: string,
+    ): string[] {
+        try {
+            const parsed = JSON.parse(text) as {
+                suggestions?: unknown
+            }
+
+            if (
+                Array.isArray(
+                    parsed.suggestions,
+                )
+            ) {
+                const suggestions =
+                    parsed.suggestions
+                        .filter(
+                            (
+                                item,
+                            ): item is string =>
+                                typeof item ===
+                                'string',
+                        )
+                        .map(
+                            (item) =>
+                                item.trim(),
+                        )
+                        .filter(Boolean)
+
+                if (
+                    suggestions.length > 0
+                ) {
+                    return suggestions
+                }
+            }
+        } catch {
+            // Если модель вернула не JSON,
+            // используем весь ответ как один вариант.
+        }
+
+        return [text.trim()].filter(Boolean)
     }
 }

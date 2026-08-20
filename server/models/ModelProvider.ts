@@ -1,5 +1,5 @@
 export interface ModelRequest {
-    system: string
+    system?: string
     prompt: string
 }
 
@@ -8,5 +8,7 @@ export interface ModelResponse {
 }
 
 export interface ModelProvider {
-    generate(request: ModelRequest): Promise<ModelResponse>
+    generate(
+        request: ModelRequest,
+    ): Promise<ModelResponse>
 }

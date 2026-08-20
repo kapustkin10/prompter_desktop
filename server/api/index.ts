@@ -8,7 +8,7 @@ import { ContextManager } from '../agent/ContextManager'
 import { ModelRouter } from '../agent/ModelRouter'
 import { PromptBuilder } from '../agent/PromptBuilder'
 
-import { LocalModelProvider } from '../models/LocalModelProvider'
+import { ProvodModelProvider } from '../models/ProvodModelProvider'
 
 import { TokenService } from '../auth/TokenService'
 import { QuotaService } from '../auth/QuotaService'
@@ -19,6 +19,8 @@ const PORT = 3000
 
 app.use(cors())
 app.use(express.json())
+
+import 'dotenv/config'
 
 const tokenService =
     new TokenService()
@@ -33,7 +35,7 @@ const promptBuilder =
     new PromptBuilder()
 
 const modelProvider =
-    new LocalModelProvider()
+    new ProvodModelProvider()
 
 const modelRouter =
     new ModelRouter(modelProvider)

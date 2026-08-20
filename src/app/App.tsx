@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import TokenScreen from './components/auth/TokenScreen'
 
 import '../App.css'
 
@@ -12,12 +13,32 @@ import SettingsPage from '../features/settings/pages/SettingsPage'
 import type { Page } from '../shared/types'
 import type { TelegramAccount } from '../integrations/messengers/telegram/account'
 
+const VALID_TOKEN = '123'
+
 function App() {
+    const [authenticated, setAuthenticated] =
+        useState(
+            () =>
+                localStorage.getItem(
+                    'prompter-token',
+                ) === VALID_TOKEN,
+        )
+
     const [page, setPage] =
         useState<Page>('messengers')
 
     const [telegramAccount, setTelegramAccount] =
         useState<TelegramAccount | null>(null)
+
+    if (!authenticated) {
+        return (
+            <TokenScreen
+                onSuccess={() =>
+                    setAuthenticated(true)
+                }
+            />
+        )
+    }
 
     return (
         <div className="app">

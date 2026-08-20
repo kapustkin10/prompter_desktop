@@ -8,11 +8,13 @@
     "server:dev": "tsx server/api/index.ts",
     "build": "tsc && vite build && electron-builder",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "tsx server/api/index.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.2.0",
     "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

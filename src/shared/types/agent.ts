@@ -26,6 +26,6 @@ export interface AgentRequest {
 }
 
 export interface AgentResponse {
-    text: string
+    suggestions: string[]
     remainingRequests: number
 }

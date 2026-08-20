@@ -29,6 +29,13 @@ import type {
     TelegramAccount,
 } from '../../../integrations/messengers/telegram/account'
 
+import AgentPanel from '../../../app/components/agent/AgentPanel'
+
+import type {
+    AgentContext,
+    ChatMessage,
+} from '../../../shared/types/agent'
+
 import '../../../styles/css/telegram.css'
 
 interface TelegramPageProps {
@@ -421,6 +428,41 @@ export default function TelegramPage({
                 : telegramAccount.displayName
             : null
 
+
+    const agentContext: AgentContext = {
+        messenger: 'telegram',
+
+        chat: {
+            id:
+                telegramAccount?.id?.toString() ??
+                'telegram-chat',
+            title: 'Telegram',
+        },
+
+        messages:
+            history?.messages
+                .slice(-20)
+                .map(
+                    (
+                        message,
+                    ): ChatMessage => ({
+                        role: message.outgoing
+                            ? 'user'
+                            : 'assistant',
+
+                        text:
+                            message.text || '',
+
+                        timestamp:
+                        message.timestamp,
+                    }),
+                )
+                .filter(
+                    (message) =>
+                        message.text.trim().length > 0,
+                ) ?? [],
+    }
+
     /*
      * ==========================================
      * RENDER
@@ -439,167 +481,141 @@ export default function TelegramPage({
                     />
                 </div>
 
-                <aside className="telegram-page__panel">
-                    <div className="telegram-page__panel-header">
-                        <div>
-                            <div className="telegram-page__panel-title">
-                                Telegram
+                <div className="telegram-page__right">
+                    <aside className="telegram-page__panel">
+                        <div className="telegram-page__panel-header">
+                            <div>
+                                <div className="telegram-page__panel-title">
+                                    Telegram
+                                </div>
+
+                                {accountName && (
+                                    <div className="telegram-page__account">
+                                        {accountName}
+                                    </div>
+                                )}
                             </div>
 
-                            {accountName && (
-                                <div className="telegram-page__account">
-                                    {accountName}
+                            <div className="telegram-page__panel-actions">
+                                <button
+                                    type="button"
+                                    className="telegram-page__button telegram-page__button--secondary"
+                                    onClick={clearMessages}
+                                    disabled={
+                                        dumping ||
+                                        (
+                                            !history &&
+                                            voiceResults.length === 0
+                                        )
+                                    }
+                                >
+                                    Очистить
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="telegram-page__button"
+                                    onClick={handleParse}
+                                    disabled={dumping}
+                                >
+                                    {dumping
+                                        ? 'Парсинг...'
+                                        : 'Получить 20 сообщений'}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="telegram-page__panel-body">
+                            {error && (
+                                <div className="telegram-page__error">
+                                    {error}
                                 </div>
                             )}
-                        </div>
 
-                        <div className="telegram-page__panel-actions">
-                            <button
-                                type="button"
-                                className="telegram-page__button telegram-page__button--secondary"
-                                onClick={
-                                    clearMessages
-                                }
-                                disabled={
-                                    dumping ||
-                                    (
-                                        !history &&
-                                        voiceResults.length ===
-                                        0
-                                    )
-                                }
-                            >
-                                Очистить
-                            </button>
-
-                            <button
-                                type="button"
-                                className="telegram-page__button"
-                                onClick={
-                                    handleParse
-                                }
-                                disabled={
-                                    dumping
-                                }
-                            >
-                                {dumping
-                                    ? 'Парсинг...'
-                                    : 'Получить 20 сообщений'}
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="telegram-page__panel-body">
-                        {error && (
-                            <div className="telegram-page__error">
-                                {error}
-                            </div>
-                        )}
-
-                        {voiceResults.length >
-                            0 && (
+                            {voiceResults.length > 0 && (
                                 <div className="telegram-page__voices">
                                     <div className="telegram-page__voices-title">
                                         Голосовые
                                     </div>
 
-                                    {voiceResults.map(
-                                        voice => (
-                                            <div
-                                                key={
-                                                    voice.id
-                                                }
-                                                className="telegram-page__voice"
-                                            >
-                                                <div className="telegram-page__voice-meta">
+                                    {voiceResults.map((voice) => (
+                                        <div
+                                            key={voice.id}
+                                            className="telegram-page__voice"
+                                        >
+                                            <div className="telegram-page__voice-meta">
+                                                <span>🎙</span>
+
                                                 <span>
-                                                    🎙
-                                                </span>
+                                                {voice.id}
+                                            </span>
 
+                                                {voice.duration > 0 && (
                                                     <span>
-                                                    {
-                                                        voice.id
-                                                    }
+                                                    {voice.duration.toFixed(2)}
+                                                        с
                                                 </span>
-
-                                                    {voice.duration >
-                                                        0 && (
-                                                            <span>
-                                                        {voice.duration.toFixed(
-                                                            2,
-                                                        )}
-                                                                с
-                                                    </span>
-                                                        )}
-                                                </div>
-
-                                                {voice.success ? (
-                                                    <div className="telegram-page__voice-status">
-                                                        Загружено
-                                                        в
-                                                        память
-                                                    </div>
-                                                ) : (
-                                                    <div className="telegram-page__voice-error">
-                                                        {
-                                                            voice.error
-                                                        }
-                                                    </div>
                                                 )}
                                             </div>
-                                        ),
-                                    )}
+
+                                            {voice.success ? (
+                                                <div className="telegram-page__voice-status">
+                                                    Загружено в память
+                                                </div>
+                                            ) : (
+                                                <div className="telegram-page__voice-error">
+                                                    {voice.error}
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
                                 </div>
                             )}
 
-                        {!history &&
-                            !error && (
+                            {!history && !error && (
                                 <div className="telegram-page__empty">
                                     <div className="telegram-page__empty-title">
-                                        Сообщения не
-                                        распарсены
+                                        Сообщения не распарсены
                                     </div>
 
                                     <div className="telegram-page__empty-text">
-                                        Нажми «Получить
-                                        20 сообщений»
+                                        Нажми «Получить 20 сообщений»
                                     </div>
                                 </div>
                             )}
 
-                        {history && (
-                            <div className="telegram-page__result">
-                                <div className="telegram-page__result-header">
-                                    <div>
-                                        <div className="telegram-page__chat-name">
-                                            Telegram
+                            {history && (
+                                <div className="telegram-page__result">
+                                    <div className="telegram-page__result-header">
+                                        <div>
+                                            <div className="telegram-page__chat-name">
+                                                Telegram
+                                            </div>
+
+                                            <div className="telegram-page__chat-info">
+                                                Сообщений:{' '}
+                                                {history.messages.length}
+                                            </div>
                                         </div>
 
-                                        <div className="telegram-page__chat-info">
-                                            Сообщений:{' '}
-                                            {
-                                                history
-                                                    .messages
-                                                    .length
-                                            }
+                                        <div className="telegram-page__voice-count">
+                                            Voice:{' '}
+                                            {voices.length}
                                         </div>
                                     </div>
 
-                                    <div className="telegram-page__voice-count">
-                                        Voice:{' '}
-                                        {
-                                            voices.length
-                                        }
-                                    </div>
-                                </div>
-
-                                <pre className="telegram-page__json">
+                                    <pre className="telegram-page__json">
                                     {json}
                                 </pre>
-                            </div>
-                        )}
-                    </div>
-                </aside>
+                                </div>
+                            )}
+                        </div>
+                    </aside>
+
+                    <AgentPanel
+                        context={agentContext}
+                    />
+                </div>
             </div>
         </div>
     )

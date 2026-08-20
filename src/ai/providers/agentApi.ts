@@ -1,9 +1,10 @@
 import type {
     AgentContext,
     AgentResponse,
-} from '../../shared/types/agent.ts'
+} from '../../shared/types/agent'
 
-const API_URL = 'http://localhost:3000'
+const API_URL =
+    'http://localhost:3000'
 
 export interface TokenResponse {
     token: string
@@ -14,12 +15,13 @@ export interface TokenResponse {
 }
 
 export async function createToken(): Promise<TokenResponse> {
-    const response = await fetch(
-        `${API_URL}/auth/token`,
-        {
-            method: 'POST',
-        },
-    )
+    const response =
+        await fetch(
+            `${API_URL}/auth/token`,
+            {
+                method: 'POST',
+            },
+        )
 
     if (!response.ok) {
         throw new Error(
@@ -35,24 +37,29 @@ export async function sendAgentMessage(
     prompt: string,
     context: AgentContext,
 ): Promise<AgentResponse> {
-    const response = await fetch(
-        `${API_URL}/agent/chat`,
-        {
-            method: 'POST',
+    const response =
+        await fetch(
+            `${API_URL}/agent/chat`,
+            {
+                method: 'POST',
 
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${token}`,
+                headers: {
+                    'Content-Type':
+                        'application/json',
+
+                    Authorization:
+                        `Bearer ${token}`,
+                },
+
+                body: JSON.stringify({
+                    prompt,
+                    context,
+                }),
             },
+        )
 
-            body: JSON.stringify({
-                prompt,
-                context,
-            }),
-        },
-    )
-
-    const data = await response.json()
+    const data =
+        await response.json()
 
     if (!response.ok) {
         throw new Error(

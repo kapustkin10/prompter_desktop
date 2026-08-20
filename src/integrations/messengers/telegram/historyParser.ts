@@ -26,10 +26,7 @@ export async function parseTelegramHistory(
                 )
             }
 
-            const container =
-                activeChat.querySelector(
-                    '.bubbles-scrollable',
-                )
+            
 
             if (!container) {
                 throw new Error(

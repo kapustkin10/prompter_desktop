@@ -409,3 +409,24 @@ webview.telegram-page__browser {
     font-size: 11px;
     line-height: 1.4;
 }
+
+.telegram-page__right {
+    width: 420px;
+    min-width: 420px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.telegram-page__right .telegram-page__panel {
+    flex: 0 0 45%;
+    min-height: 0;
+}
+
+.telegram-page__right .agent-panel {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}

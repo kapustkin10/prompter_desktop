@@ -41,16 +41,13 @@ function AgentPanel({
 
         try {
             let token =
-                localStorage.getItem(
-                    'prompter-token',
-                )
+                localStorage.getItem('prompter-token')
 
             if (!token) {
                 const tokenResponse =
                     await createToken()
 
-                token =
-                    tokenResponse.token
+                token = tokenResponse.token
 
                 localStorage.setItem(
                     'prompter-token',
@@ -65,7 +62,7 @@ function AgentPanel({
                     context,
                 )
 
-            setAnswer(result.text)
+            setAnswer(result.suggestions.join('\n\n'))
         } catch (requestError) {
             setError(
                 requestError instanceof Error
