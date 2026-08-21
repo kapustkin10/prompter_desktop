@@ -1,80 +1,76 @@
-import crypto from 'node:crypto'
-import type {
-    Token,
-    TokenResponse,
-} from '../../src/shared/types/auth'
+import jwt from 'jsonwebtoken'
 
-const FREE_REQUEST_LIMIT = 100
+import { env } from '../config/env'
+import crypto from 'node:crypto'
+
+export interface AccessTokenPayload {
+    userId: string
+}
+
+export interface RefreshTokenPayload {
+    userId: string
+    sessionId: string
+}
 
 export class TokenService {
-    private readonly tokens =
-        new Map<string, Token>()
+    createAccessToken(
+        userId: string,
+    ): string {
+        const payload: AccessTokenPayload = {
+            userId,
+        }
 
-    createToken(): TokenResponse {
-        const token =
-            `PROMPTER-${crypto
-                .randomBytes(24)
-                .toString('hex')
-                .toUpperCase()}`
+        return jwt.sign(
+            payload,
+            env.jwtSecret,
+            {
+                expiresIn: '15m',
+            },
+        )
+    }
 
-        const record: Token = {
-            id: crypto.randomUUID(),
+    createRefreshToken(
+        userId: string,
+        sessionId: string,
+    ): string {
+        const payload: RefreshTokenPayload = {
+            userId,
+            sessionId,
+        }
+
+        return jwt.sign(
+            payload,
+            env.jwtRefreshSecret,
+            {
+                expiresIn: '30d',
+            },
+        )
+    }
+
+    verifyAccessToken(
+        token: string,
+    ): AccessTokenPayload {
+        return jwt.verify(
             token,
-            plan: 'free',
-            requestsUsed: 0,
-            requestsLimit: FREE_REQUEST_LIMIT,
-            createdAt: Date.now(),
-        }
-
-        this.tokens.set(token, record)
-
-        return this.toResponse(record)
+            env.jwtSecret,
+        ) as AccessTokenPayload
     }
 
-    getToken(
+    verifyRefreshToken(
         token: string,
-    ): Token | null {
-        return this.tokens.get(token) ?? null
+    ): RefreshTokenPayload {
+        return jwt.verify(
+            token,
+            env.jwtRefreshSecret,
+        ) as RefreshTokenPayload
     }
 
-    consumeRequest(
+    hashToken(
         token: string,
-    ): TokenResponse | null {
-        const record =
-            this.tokens.get(token)
-
-        if (!record) {
-            return null
-        }
-
-        if (
-            record.requestsUsed >=
-            record.requestsLimit
-        ) {
-            return this.toResponse(record)
-        }
-
-        record.requestsUsed += 1
-
-        return this.toResponse(record)
-    }
-
-    private toResponse(
-        record: Token,
-    ): TokenResponse {
-        return {
-            token: record.token,
-            plan: record.plan,
-            requestsLimit:
-            record.requestsLimit,
-            requestsUsed:
-            record.requestsUsed,
-            remainingRequests:
-                Math.max(
-                    0,
-                    record.requestsLimit -
-                    record.requestsUsed,
-                ),
-        }
+    ): string {
+        return crypto
+            .createHash('sha256')
+            .update(token)
+            .digest('hex')
     }
 }

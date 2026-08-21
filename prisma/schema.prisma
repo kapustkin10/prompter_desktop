@@ -1,0 +1,100 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model User {
+    id       String  @id @default(uuid())
+    email    String  @unique
+    password String?
+    name     String
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    profile      Profile?
+    identities   AuthIdentity[]
+    sessions     Session[]
+    subscription Subscription?
+    usage        Usage[]
+}
+
+model Profile {
+    id String @id @default(uuid())
+
+    userId String @unique
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    avatarUrl String?
+    bio       String?
+    hobbies   String?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model AuthIdentity {
+    id String @id @default(uuid())
+
+    userId String
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    provider   String
+    providerId String
+
+    createdAt DateTime @default(now())
+
+    @@unique([provider, providerId])
+    @@index([userId])
+}
+
+model Session {
+    id String @id @default(uuid())
+
+    userId String
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    refreshTokenHash String
+
+    createdAt DateTime @default(now())
+    expiresAt DateTime
+    revokedAt DateTime?
+
+    @@index([userId])
+}
+
+model Subscription {
+    id String @id @default(uuid())
+
+    userId String @unique
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    plan   String
+    status String
+
+    startedAt DateTime
+    expiresAt DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model Usage {
+    id String @id @default(uuid())
+
+    userId String
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    periodStart DateTime
+    requests    Int @default(0)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@unique([userId, periodStart])
+    @@index([userId])
+}

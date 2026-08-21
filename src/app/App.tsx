@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import TokenScreen from './components/auth/TokenScreen'
+
+import AuthScreen from './components/auth/AuthScreen'
 
 import '../App.css'
 
@@ -9,30 +10,45 @@ import MessengersPage from '../features/messaging/pages/MessengersPage'
 import TelegramPage from '../features/messaging/pages/TelegramPage'
 import StorePage from '../features/subscriptions/pages/StorePage'
 import SettingsPage from '../features/settings/pages/SettingsPage'
+import ProfilePage from '../features/profile/pages/ProfilePage'
 
 import type { Page } from '../shared/types'
 import type { TelegramAccount } from '../integrations/messengers/telegram/account'
 
-const VALID_TOKEN = '123'
-
 function App() {
     const [authenticated, setAuthenticated] =
-        useState(
-            () =>
+        useState(() =>
+            Boolean(
                 localStorage.getItem(
-                    'prompter-token',
-                ) === VALID_TOKEN,
+                    'prompter-access-token',
+                ),
+            ),
         )
 
     const [page, setPage] =
         useState<Page>('messengers')
 
-    const [telegramAccount, setTelegramAccount] =
-        useState<TelegramAccount | null>(null)
+    const [
+        telegramAccount,
+        setTelegramAccount,
+    ] = useState<TelegramAccount | null>(null)
+
+    const handleLogout = () => {
+        localStorage.removeItem(
+            'prompter-access-token',
+        )
+
+        localStorage.removeItem(
+            'prompter-refresh-token',
+        )
+
+        setAuthenticated(false)
+        setPage('messengers')
+    }
 
     if (!authenticated) {
         return (
-            <TokenScreen
+            <AuthScreen
                 onSuccess={() =>
                     setAuthenticated(true)
                 }
@@ -71,6 +87,12 @@ function App() {
 
                 {page === 'settings' && (
                     <SettingsPage />
+                )}
+
+                {page === 'profile' && (
+                    <ProfilePage
+                        onLogout={handleLogout}
+                    />
                 )}
             </main>
         </div>

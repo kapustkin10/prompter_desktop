@@ -31,3 +31,4 @@ node_modules/
 dist/
 dist-electron/
 release/
+/src/generated/prisma

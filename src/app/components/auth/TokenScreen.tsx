@@ -28,7 +28,7 @@ function TokenScreen({
         }
 
         localStorage.setItem(
-            'prompter-token',
+            'prompter-access-token',
             value,
         )
 

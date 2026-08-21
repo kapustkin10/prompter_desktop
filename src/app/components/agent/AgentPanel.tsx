@@ -41,7 +41,9 @@ function AgentPanel({
 
         try {
             let token =
-                localStorage.getItem('prompter-token')
+                localStorage.getItem(
+                    'prompter-token',
+                )
 
             if (!token) {
                 const tokenResponse =

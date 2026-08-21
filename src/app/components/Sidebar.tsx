@@ -67,6 +67,29 @@ function SettingsIcon() {
     )
 }
 
+function ProfileIcon() {
+    return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle
+                cx="12"
+                cy="8"
+                r="3.2"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+            />
+
+            <path
+                d="M5.5 20c.7-3.2 3-5 6.5-5s5.8 1.8 6.5 5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+            />
+        </svg>
+    )
+}
+
 function SidebarItem({
                          icon,
                          label,
@@ -77,7 +100,9 @@ function SidebarItem({
         <button
             type="button"
             className={`sidebar__item${
-                active ? ' sidebar__item--active' : ''
+                active
+                    ? ' sidebar__item--active'
+                    : ''
             }`}
             onClick={onClick}
         >
@@ -101,6 +126,7 @@ function Sidebar({
         '[SIDEBAR] telegramAccount:',
         telegramAccount,
     )
+
     const telegramName =
         telegramAccount?.username
             ? `@${telegramAccount.username}`
@@ -132,7 +158,9 @@ function Sidebar({
                             page === 'telegram'
                         }
                         onClick={() =>
-                            onPageChange('messengers')
+                            onPageChange(
+                                'messengers',
+                            )
                         }
                     />
 
@@ -165,7 +193,9 @@ function Sidebar({
                     <SidebarItem
                         icon={<StoreIcon />}
                         label="Магазин"
-                        active={page === 'store'}
+                        active={
+                            page === 'store'
+                        }
                         onClick={() =>
                             onPageChange('store')
                         }
@@ -178,9 +208,22 @@ function Sidebar({
                     </span>
 
                     <SidebarItem
+                        icon={<ProfileIcon />}
+                        label="Профиль"
+                        active={
+                            page === 'profile'
+                        }
+                        onClick={() =>
+                            onPageChange('profile')
+                        }
+                    />
+
+                    <SidebarItem
                         icon={<SettingsIcon />}
                         label="Настройки"
-                        active={page === 'settings'}
+                        active={
+                            page === 'settings'
+                        }
                         onClick={() =>
                             onPageChange('settings')
                         }
@@ -210,7 +253,5 @@ function Sidebar({
         </aside>
     )
 }
-
-
 
 export default Sidebar

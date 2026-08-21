@@ -7,6 +7,8 @@
 @import "./styles/css/settings.css";
 @import "./styles/css/switch.css";
 @import "./styles/css/telegram.css";
+@import "./styles/css/auth.css";
+@import "./styles/css/profile.css";
 
 .app {
     display: flex;

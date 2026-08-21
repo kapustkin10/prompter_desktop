@@ -1,375 +1,138 @@
 import { useEffect, useState } from 'react'
 
 interface Profile {
-    avatarUrl: string | null
-    bio: string | null
-    hobbies: string | null
-}
-
-interface User {
     id: string
     email: string
     name: string
-    profile: Profile | null
+    bio: string | null
+    hobbies: string | null
+    avatarUrl: string | null
 }
 
-const API_URL =
-    import.meta.env.VITE_API_URL ||
-    'http://localhost:3000'
+interface ProfilePageProps {
+    onLogout: () => void
+}
 
-function ProfilePage() {
-    const [user, setUser] =
-        useState<User | null>(null)
-
-    const [name, setName] =
-        useState('')
-
-    const [bio, setBio] =
-        useState('')
-
-    const [hobbies, setHobbies] =
-        useState('')
+function ProfilePage({
+                         onLogout,
+                     }: ProfilePageProps) {
+    const [profile, setProfile] =
+        useState<Profile | null>(null)
 
     const [loading, setLoading] =
         useState(true)
 
-    const [saving, setSaving] =
-        useState(false)
-
     const [error, setError] =
-        useState('')
-
-    const [saved, setSaved] =
-        useState(false)
+        useState<string | null>(null)
 
     useEffect(() => {
-        loadProfile()
-    }, [])
-
-    async function loadProfile() {
-        try {
-            setLoading(true)
-            setError('')
-
+        const loadProfile = async () => {
             const token =
                 localStorage.getItem(
                     'prompter-access-token',
                 )
 
             if (!token) {
-                throw new Error(
-                    'Вы не авторизованы',
-                )
+                onLogout()
+                return
             }
 
-            const response =
-                await fetch(
-                    `${API_URL}/users/me`,
+            try {
+                const response = await fetch(
+                    'http://localhost:3000/users/me',
                     {
-                        method: 'GET',
                         headers: {
                             Authorization: `Bearer ${token}`,
                         },
                     },
                 )
 
-            const text =
-                await response.text()
+                if (
+                    response.status === 401
+                ) {
+                    onLogout()
+                    return
+                }
 
-            let data: User | { error?: string }
+                if (!response.ok) {
+                    throw new Error(
+                        'Не удалось загрузить профиль',
+                    )
+                }
 
-            try {
-                data = JSON.parse(text)
-            } catch {
-                throw new Error(
-                    `Backend вернул не JSON (${response.status})`,
+                const data =
+                    await response.json()
+
+                setProfile(data)
+            } catch (err) {
+                setError(
+                    err instanceof Error
+                        ? err.message
+                        : 'Произошла ошибка',
                 )
+            } finally {
+                setLoading(false)
             }
-
-            if (!response.ok) {
-                throw new Error(
-                    'error' in data &&
-                    data.error
-                        ? data.error
-                        : 'Не удалось загрузить профиль',
-                )
-            }
-
-            if ('id' in data) {
-                setUser(data)
-
-                setName(data.name)
-
-                setBio(
-                    data.profile?.bio ??
-                    '',
-                )
-
-                setHobbies(
-                    data.profile?.hobbies ??
-                    '',
-                )
-            }
-        } catch (error) {
-            setError(
-                error instanceof Error
-                    ? error.message
-                    : 'Ошибка загрузки профиля',
-            )
-        } finally {
-            setLoading(false)
         }
-    }
 
-    async function saveProfile() {
-        try {
-            setSaving(true)
-            setSaved(false)
-            setError('')
-
-            const token =
-                localStorage.getItem(
-                    'prompter-access-token',
-                )
-
-            if (!token) {
-                throw new Error(
-                    'Вы не авторизованы',
-                )
-            }
-
-            const response =
-                await fetch(
-                    `${API_URL}/users/me`,
-                    {
-                        method: 'PATCH',
-                        headers: {
-                            'Content-Type':
-                                'application/json',
-                            Authorization: `Bearer ${token}`,
-                        },
-                        body: JSON.stringify({
-                            name:
-                                name.trim(),
-                            bio:
-                                bio.trim() ||
-                                null,
-                            hobbies:
-                                hobbies.trim() ||
-                                null,
-                        }),
-                    },
-                )
-
-            const text =
-                await response.text()
-
-            let data:
-                | User
-                | {
-                error?: string
-            }
-
-            try {
-                data = JSON.parse(text)
-            } catch {
-                throw new Error(
-                    `Backend вернул не JSON (${response.status})`,
-                )
-            }
-
-            if (!response.ok) {
-                throw new Error(
-                    'error' in data &&
-                    data.error
-                        ? data.error
-                        : 'Не удалось сохранить профиль',
-                )
-            }
-
-            if ('id' in data) {
-                setUser(data)
-
-                setName(data.name)
-
-                setBio(
-                    data.profile?.bio ??
-                    '',
-                )
-
-                setHobbies(
-                    data.profile?.hobbies ??
-                    '',
-                )
-            }
-
-            setSaved(true)
-        } catch (error) {
-            setError(
-                error instanceof Error
-                    ? error.message
-                    : 'Ошибка сохранения',
-            )
-        } finally {
-            setSaving(false)
-        }
-    }
+        void loadProfile()
+    }, [onLogout])
 
     if (loading) {
         return (
             <div className="profile-page">
-                <div className="profile-card">
-                    Загрузка профиля...
-                </div>
+                Загрузка профиля...
             </div>
         )
     }
 
-    if (error && !user) {
+    if (error) {
         return (
             <div className="profile-page">
-                <div className="profile-card">
-                    <div className="profile-error">
-                        {error}
-                    </div>
+                <p>{error}</p>
 
-                    <button
-                        type="button"
-                        onClick={
-                            loadProfile
-                        }
-                    >
-                        Повторить
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    onClick={onLogout}
+                >
+                    Выйти
+                </button>
             </div>
         )
+    }
+
+    if (!profile) {
+        return null
     }
 
     return (
         <div className="profile-page">
-            <div className="profile-header">
-                <div>
-                    <h1>Профиль</h1>
+            <h1>Профиль</h1>
 
-                    <p>
-                        Управляйте информацией
-                        о себе
-                    </p>
-                </div>
-            </div>
+            <div>
+                <strong>
+                    {profile.name}
+                </strong>
 
-            <div className="profile-card">
-                <div className="profile-avatar">
-                    {name
-                        .charAt(0)
-                        .toUpperCase()}
-                </div>
+                <p>{profile.email}</p>
 
-                <div className="profile-fields">
-                    <label>
-                        <span>Имя</span>
-
-                        <input
-                            type="text"
-                            value={name}
-                            onChange={(
-                                event,
-                            ) =>
-                                setName(
-                                    event
-                                        .target
-                                        .value,
-                                )
-                            }
-                            placeholder="Ваше имя"
-                        />
-                    </label>
-
-                    <label>
-                        <span>Email</span>
-
-                        <input
-                            type="email"
-                            value={
-                                user?.email ??
-                                ''
-                            }
-                            disabled
-                        />
-                    </label>
-
-                    <label>
-                        <span>
-                            О себе
-                        </span>
-
-                        <textarea
-                            value={bio}
-                            onChange={(
-                                event,
-                            ) =>
-                                setBio(
-                                    event
-                                        .target
-                                        .value,
-                                )
-                            }
-                            placeholder="Расскажите немного о себе"
-                            rows={4}
-                        />
-                    </label>
-
-                    <label>
-                        <span>
-                            Хобби
-                        </span>
-
-                        <input
-                            type="text"
-                            value={hobbies}
-                            onChange={(
-                                event,
-                            ) =>
-                                setHobbies(
-                                    event
-                                        .target
-                                        .value,
-                                )
-                            }
-                            placeholder="Например: спорт, музыка, программирование"
-                        />
-                    </label>
-                </div>
-
-                {error && (
-                    <div className="profile-error">
-                        {error}
-                    </div>
+                {profile.bio && (
+                    <p>{profile.bio}</p>
                 )}
 
-                <div className="profile-actions">
-                    <button
-                        type="button"
-                        onClick={
-                            saveProfile
-                        }
-                        disabled={
-                            saving
-                        }
-                    >
-                        {saving
-                            ? 'Сохранение...'
-                            : 'Сохранить'}
-                    </button>
-
-                    {saved && (
-                        <span className="profile-saved">
-                            Сохранено
-                        </span>
-                    )}
-                </div>
+                {profile.hobbies && (
+                    <p>
+                        {profile.hobbies}
+                    </p>
+                )}
             </div>
+
+            <button
+                type="button"
+                onClick={onLogout}
+            >
+                Выйти
+            </button>
         </div>
     )
 }

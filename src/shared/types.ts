@@ -1,5 +1,6 @@
 export type Page =
     | 'messengers'
+    | 'telegram'
     | 'store'
     | 'settings'
-    | 'telegram'
+    | 'profile'
