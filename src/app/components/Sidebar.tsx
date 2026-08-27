@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Page } from '../../shared/types'
+import logo from '../../assets/image/logo.png'
 
 interface TelegramAccount {
     username?: string
@@ -136,12 +137,12 @@ function Sidebar({
         <aside className="sidebar">
             <div className="sidebar__brand">
                 <div className="sidebar__brand-mark">
-                    P
+                    <img
+                        className="sidebar__brand-logo"
+                        src={logo}
+                        alt="Prompter"
+                    />
                 </div>
-
-                <span className="sidebar__brand-name">
-                    Prompter
-                </span>
             </div>
 
             <nav className="sidebar__nav">
@@ -231,25 +232,6 @@ function Sidebar({
                 </div>
             </nav>
 
-            <div className="sidebar__footer">
-                <div className="sidebar__status">
-                    <span className="sidebar__status-dot" />
-
-                    <div className="sidebar__status-content">
-                        <span className="sidebar__status-title">
-                            Prompter активен
-                        </span>
-
-                        <span className="sidebar__status-description">
-                            Все системы работают
-                        </span>
-                    </div>
-                </div>
-
-                <span className="sidebar__version">
-                    v0.1.0
-                </span>
-            </div>
         </aside>
     )
 }

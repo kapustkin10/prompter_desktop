@@ -1,0 +1,130 @@
+[35melectron/main.ts[m[36m:[m[32m108[m[36m:[m                'main-process-[1;31mmessage[m',
+[35mserver/agent/ContextManager.ts[m[36m:[m[32m13[m[36m:[m            [1;31mmessage[ms: context.[1;31mmessage[ms.map(
+[35mserver/agent/ContextManager.ts[m[36m:[m[32m14[m[36m:[m                ([1;31mmessage[m) => ({
+[35mserver/agent/ContextManager.ts[m[36m:[m[32m15[m[36m:[m                    role: [1;31mmessage[m.role,
+[35mserver/agent/ContextManager.ts[m[36m:[m[32m16[m[36m:[m                    text: [1;31mmessage[m.text,
+[35mserver/agent/ContextManager.ts[m[36m:[m[32m17[m[36m:[m                    timestamp: [1;31mmessage[m.timestamp,
+[35mserver/agent/PromptBuilder.ts[m[36m:[m[32m38[m[36m:[m        const [1;31mmessage[ms =
+[35mserver/agent/PromptBuilder.ts[m[36m:[m[32m39[m[36m:[m            context.[1;31mmessage[ms
+[35mserver/agent/PromptBuilder.ts[m[36m:[m[32m41[m[36m:[m                .map(([1;31mmessage[m) => {
+[35mserver/agent/PromptBuilder.ts[m[36m:[m[32m42[m[36m:[m                    return `${[1;31mmessage[m.role}: ${[1;31mmessage[m.text}`
+[35mserver/agent/PromptBuilder.ts[m[36m:[m[32m55[m[36m:[m${[1;31mmessage[ms || 'Сообщений нет.'}
+[35mserver/api/routes/auth.ts[m[36m:[m[32m62[m[36m:[m                const [1;31mmessage[m =
+[35mserver/api/routes/auth.ts[m[36m:[m[32m64[m[36m:[m                        ? error.[1;31mmessage[m
+[35mserver/api/routes/auth.ts[m[36m:[m[32m68[m[36m:[m                    error: [1;31mmessage[m,
+[35mserver/api/routes/profile.ts[m[36m:[m[32m171[m[36m:[m                const [1;31mmessage[m =
+[35mserver/api/routes/profile.ts[m[36m:[m[32m173[m[36m:[m                        ? error.[1;31mmessage[m
+[35mserver/api/routes/profile.ts[m[36m:[m[32m177[m[36m:[m                    error: [1;31mmessage[m,
+[35mserver/api/routes/profile.ts[m[36m:[m[32m229[m[36m:[m                const [1;31mmessage[m =
+[35mserver/api/routes/profile.ts[m[36m:[m[32m231[m[36m:[m                        ? error.[1;31mmessage[m
+[35mserver/api/routes/profile.ts[m[36m:[m[32m235[m[36m:[m                    error: [1;31mmessage[m,
+[35mserver/models/ProvodModelProvider.ts[m[36m:[m[32m9[m[36m:[m        [1;31mmessage[m?: {
+[35mserver/models/ProvodModelProvider.ts[m[36m:[m[32m53[m[36m:[m                    [1;31mmessage[ms: [
+[35mserver/models/ProvodModelProvider.ts[m[36m:[m[32m94[m[36m:[m            data.choices?.[0]?.[1;31mmessage[m?.content
+[35msrc/ai/providers/agentApi.ts[m[36m:[m[32m10[m[36m:[mexport async function sendAgent[1;31mMessage[m(
+[35msrc/app/components/agent/AgentPanel.css[m[36m:[m[32m101[m[36m:[m.agent-panel__[1;31mmessage[m {
+[35msrc/app/components/agent/AgentPanel.css[m[36m:[m[32m114[m[36m:[m.agent-panel__[1;31mmessage[m-role {
+[35msrc/app/components/agent/AgentPanel.css[m[36m:[m[32m121[m[36m:[m.agent-panel__[1;31mmessage[m-text {
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m6[m[36m:[m    sendAgent[1;31mMessage[m,
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m35[m[36m:[m            const result = await sendAgent[1;31mMessage[m(
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m46[m[36m:[m                    ? requestError.[1;31mmessage[m
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m84[m[36m:[m                    {context.[1;31mmessage[ms.length === 0 ? (
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m89[m[36m:[m                        context.[1;31mmessage[ms.map(
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m90[m[36m:[m                            ([1;31mmessage[m, index) => (
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m92[m[36m:[m                                    className="agent-panel__[1;31mmessage[m"
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m95[m[36m:[m                                    <span className="agent-panel__[1;31mmessage[m-role">
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m96[m[36m:[m                                        {[1;31mmessage[m.role === 'user'
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m101[m[36m:[m                                    <span className="agent-panel__[1;31mmessage[m-text">
+[35msrc/app/components/agent/AgentPanel.tsx[m[36m:[m[32m102[m[36m:[m                                        {[1;31mmessage[m.text}
+[35msrc/app/components/auth/LoginScreen.tsx[m[36m:[m[32m108[m[36m:[m                    ? error.[1;31mmessage[m
+[35msrc/app/components/auth/RegisterScreen.tsx[m[36m:[m[32m134[m[36m:[m                    ? error.[1;31mmessage[m
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m36[m[36m:[m    Chat[1;31mMessage[m,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m180[m[36m:[m    const clear[1;31mMessage[ms =
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m239[m[36m:[m                    '[1;31mMessage[ms:',
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m240[m[36m:[m                    result.[1;31mmessage[ms.length,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m256[m[36m:[m                        result.[1;31mmessage[ms,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m342[m[36m:[m                        const [1;31mmessage[m =
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m345[m[36m:[m                                ? voiceError.[1;31mmessage[m
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m353[m[36m:[m                            [1;31mmessage[m,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m362[m[36m:[m                            error: [1;31mmessage[m,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m391[m[36m:[m                        ? caughtError.[1;31mmessage[m
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m442[m[36m:[m        [1;31mmessage[ms:
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m443[m[36m:[m            history?.[1;31mmessage[ms
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m447[m[36m:[m                        [1;31mmessage[m,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m448[m[36m:[m                    ): Chat[1;31mMessage[m => ({
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m449[m[36m:[m                        role: [1;31mmessage[m.outgoing
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m454[m[36m:[m                            [1;31mmessage[m.text || '',
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m457[m[36m:[m                        [1;31mmessage[m.timestamp,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m461[m[36m:[m                    ([1;31mmessage[m) =>
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m462[m[36m:[m                        [1;31mmessage[m.text.trim().length > 0,
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m503[m[36m:[m                                    onClick={clear[1;31mMessage[ms}
+[35msrc/features/messaging/pages/TelegramPage.tsx[m[36m:[m[32m597[m[36m:[m                                                {history.[1;31mmessage[ms.length}
+[35msrc/features/profile/pages/ProfilePage.tsx[m[36m:[m[32m56[m[36m:[m                        ? err.[1;31mmessage[m
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m4[m[36m:[m    Telegram[1;31mMessage[m,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m8[m[36m:[m    parseTelegram[1;31mMessage[m,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m9[m[36m:[m} from './[1;31mmessage[mParser'
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m48[m[36m:[mexport function parseTelegramChat[1;31mMessage[ms(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m50[m[36m:[m): Telegram[1;31mMessage[m[] {
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m66[m[36m:[m    const [1;31mmessage[ms: Telegram[1;31mMessage[m[] =
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m73[m[36m:[m        const [1;31mmessage[m =
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m74[m[36m:[m            parseTelegram[1;31mMessage[m(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m78[m[36m:[m        if (![1;31mmessage[m) {
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m84[m[36m:[m                [1;31mmessage[m.id,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m92[m[36m:[m            [1;31mmessage[m.peerId &&
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m93[m[36m:[m            [1;31mmessage[m.peerId !==
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m100[m[36m:[m            [1;31mmessage[m.id,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m103[m[36m:[m        [1;31mmessage[ms.push(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m104[m[36m:[m            [1;31mmessage[m,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m108[m[36m:[m    [1;31mmessage[ms.sort(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m130[m[36m:[m    return [1;31mmessage[ms
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m159[m[36m:[m    const [1;31mmessage[ms =
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m160[m[36m:[m        parseTelegramChat[1;31mMessage[ms(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m180[m[36m:[m        [1;31mmessage[ms.map(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m181[m[36m:[m            [1;31mmessage[m =>
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m182[m[36m:[m                [1;31mmessage[m.id,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m186[m[36m:[m        [1;31mmessage[ms.filter(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m187[m[36m:[m            [1;31mmessage[m =>
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m188[m[36m:[m                [1;31mmessage[m.type ===
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m192[m[36m:[m    const [1;31mmessage[mBubbles =
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m193[m[36m:[m        [1;31mmessage[ms.filter(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m194[m[36m:[m            [1;31mmessage[m =>
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m195[m[36m:[m                [1;31mmessage[m.type !==
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m206[m[36m:[m        [1;31mmessage[ms,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m212[m[36m:[m        [1;31mmessage[ms.length,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m214[m[36m:[m        [1;31mmessage[mBubbles,
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m257[m[36m:[m        [1;31mmessage[ms:
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m258[m[36m:[m            parseTelegramChat[1;31mMessage[ms(
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m351[m[36m:[m                    [1;31mmessage[mBubbles:
+[35msrc/integrations/messengers/telegram/chatParser.ts[m[36m:[m[32m391[m[36m:[m                    [1;31mmessage[ms: [],
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m50[m[36m:[m            const [1;31mmessage[ms = new Map()
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m230[m[36m:[m                        'voice-[1;31mmessage[m',
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m233[m[36m:[m                        '.voice-[1;31mmessage[m',
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m323[m[36m:[m            const get[1;31mMessage[mText = (
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m335[m[36m:[m                const [1;31mmessage[m =
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m337[m[36m:[m                        '.[1;31mmessage[m',
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m340[m[36m:[m                if (![1;31mmessage[m) {
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m345[m[36m:[m                    [1;31mmessage[m.cloneNode(
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m496[m[36m:[m             * PARSE ONE [1;31mMESSAGE[m
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m500[m[36m:[m            const parse[1;31mMessage[m = (
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m539[m[36m:[m                const [1;31mmessage[m = {
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m553[m[36m:[m                        get[1;31mMessage[mText(
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m604[m[36m:[m                    [1;31mmessage[m.voice = {
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m625[m[36m:[m                    [1;31mmessage[m.sticker = {
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m633[m[36m:[m                return [1;31mmessage[m
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m642[m[36m:[m            const collect[1;31mMessage[ms =
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m667[m[36m:[m                            [1;31mmessage[ms.has(
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m693[m[36m:[m                        const [1;31mmessage[m =
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m694[m[36m:[m                            parse[1;31mMessage[m(
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m698[m[36m:[m                        if (![1;31mmessage[m) {
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m702[m[36m:[m                        [1;31mmessage[ms.set(
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m703[m[36m:[m                            [1;31mmessage[m.id,
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m704[m[36m:[m                            [1;31mmessage[m,
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m719[m[36m:[m            collect[1;31mMessage[ms()
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m730[m[36m:[m                [1;31mmessage[ms.size <
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m736[m[36m:[m                    [1;31mmessage[ms.size
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m758[m[36m:[m                    collect[1;31mMessage[ms()
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m765[m[36m:[m                    collect[1;31mMessage[ms()
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m768[m[36m:[m                    [1;31mmessage[ms.size
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m834[m[36m:[m                    [1;31mmessage[ms.values(),
+[35msrc/integrations/messengers/telegram/historyParser.ts[m[36m:[m[32m860[m[36m:[m                [1;31mmessage[ms:
+[35msrc/integrations/messengers/telegram/index.ts[m[36m:[m[32m7[m[36m:[mexport * from './[1;31mmessage[mParser'

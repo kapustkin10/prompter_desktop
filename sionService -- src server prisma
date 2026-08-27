@@ -1,0 +1,9 @@
+[35mserver/api/index.ts[m[36m:[m[32m19[m[36m:[mimport { [1;31mTokenService[m } from '../auth/[1;31mTokenService[m'
+[35mserver/api/index.ts[m[36m:[m[32m59[m[36m:[m    new [1;31mTokenService[m()
+[35mserver/api/middleware/auth.ts[m[36m:[m[32m8[m[36m:[m    [1;31mTokenService[m,
+[35mserver/api/middleware/auth.ts[m[36m:[m[32m9[m[36m:[m} from '../../auth/[1;31mTokenService[m'
+[35mserver/api/middleware/auth.ts[m[36m:[m[32m12[m[36m:[m    new [1;31mTokenService[m()
+[35mserver/auth/SessionService.ts[m[36m:[m[32m6[m[36m:[m    [1;31mTokenService[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m7[m[36m:[m} from './[1;31mTokenService[m'
+[35mserver/auth/SessionService.ts[m[36m:[m[32m15[m[36m:[m        [1;31mTokenService[m,
+[35mserver/auth/TokenService.ts[m[36m:[m[32m15[m[36m:[mexport class [1;31mTokenService[m {

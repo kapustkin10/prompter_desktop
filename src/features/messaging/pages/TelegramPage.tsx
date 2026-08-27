@@ -89,7 +89,113 @@ export default function TelegramPage({
 
     /*
      * ==========================================
-     * GET TELEGRAM ACCOUNT
+     * TELEGRAM WEBVIEW
+     * ==========================================
+     *
+     * ВАЖНО:
+     * Не вызываем getURL(), executeJavaScript()
+     * или другие методы webview до dom-ready.
+     */
+
+    useEffect(() => {
+        const webview =
+            webviewRef.current
+
+        if (!webview) {
+            return
+        }
+
+        const handleDomReady = () => {
+            console.log(
+                '[TELEGRAM] dom-ready',
+            )
+
+            void webview.executeJavaScript(`
+                (() => {
+                    if (
+                        window.__prompterExternalLinksInstalled
+                    ) {
+                        return
+                    }
+
+                    window.__prompterExternalLinksInstalled =
+                        true
+
+                    document.addEventListener(
+                        'click',
+                        (event) => {
+                            const target =
+                                event.target
+
+                            if (
+                                !(target instanceof Element)
+                            ) {
+                                return
+                            }
+
+                            const link =
+                                target.closest('a')
+
+                            if (!link) {
+                                return
+                            }
+
+                            const url =
+                                link.href
+
+                            console.log(
+                                '[PROMPTER] LINK:',
+                                url,
+                            )
+
+                            if (
+                                !url ||
+                                !/^https?:\\\\/\\\\//i.test(
+                                    url,
+                                )
+                            ) {
+                                return
+                            }
+
+                            if (
+                                url.startsWith(
+                                    'https://web.telegram.org',
+                                )
+                            ) {
+                                return
+                            }
+
+                            event.preventDefault()
+                            event.stopPropagation()
+                            event.stopImmediatePropagation()
+
+                            console.log(
+                                '[PROMPTER] EXTERNAL LINK:',
+                                url,
+                            )
+                        },
+                        true,
+                    )
+                })()
+            `)
+        }
+
+        webview.addEventListener(
+            'dom-ready',
+            handleDomReady,
+        )
+
+        return () => {
+            webview.removeEventListener(
+                'dom-ready',
+                handleDomReady,
+            )
+        }
+    }, [])
+
+    /*
+     * ==========================================
+     * TELEGRAM ACCOUNT
      * ==========================================
      */
 
@@ -138,38 +244,6 @@ export default function TelegramPage({
             onAccountChange,
         ])
 
-    /*
-     * ==========================================
-     * WEBVIEW LOAD
-     * ==========================================
-     */
-
-    useEffect(() => {
-        const webview =
-            webviewRef.current
-
-        if (!webview) {
-            return
-        }
-
-        const handleLoad = () => {
-            void loadTelegramAccount()
-        }
-
-        webview.addEventListener(
-            'did-finish-load',
-            handleLoad,
-        )
-
-        return () => {
-            webview.removeEventListener(
-                'did-finish-load',
-                handleLoad,
-            )
-        }
-    }, [
-        loadTelegramAccount,
-    ])
 
     /*
      * ==========================================
@@ -187,7 +261,7 @@ export default function TelegramPage({
 
     /*
      * ==========================================
-     * PARSE
+     * PARSE TELEGRAM
      * ==========================================
      */
 
@@ -212,17 +286,13 @@ export default function TelegramPage({
 
             try {
                 /*
-                 * ======================================
                  * ACCOUNT
-                 * ======================================
                  */
 
                 await loadTelegramAccount()
 
                 /*
-                 * ======================================
                  * HISTORY
-                 * ======================================
                  */
 
                 const result =
@@ -245,9 +315,7 @@ export default function TelegramPage({
                 )
 
                 /*
-                 * ======================================
                  * VOICES
-                 * ======================================
                  */
 
                 const parsedVoices =
@@ -274,9 +342,7 @@ export default function TelegramPage({
                 )
 
                 /*
-                 * ======================================
                  * DOWNLOAD VOICES
-                 * ======================================
                  */
 
                 const results: VoiceResult[] =
@@ -327,12 +393,15 @@ export default function TelegramPage({
 
                         results.push({
                             id: voice.id,
+
                             duration:
                                 downloaded.duration ||
                                 voice.duration ||
                                 0,
+
                             success:
                             downloaded.success,
+
                             error:
                             downloaded.error,
                         })
@@ -355,10 +424,13 @@ export default function TelegramPage({
 
                         results.push({
                             id: voice.id,
+
                             duration:
                                 voice.duration ||
                                 0,
+
                             success: false,
+
                             error: message,
                         })
                     }
@@ -369,9 +441,7 @@ export default function TelegramPage({
                 )
 
                 /*
-                 * ======================================
                  * SAVE HISTORY
-                 * ======================================
                  */
 
                 setHistory(
@@ -428,6 +498,11 @@ export default function TelegramPage({
                 : telegramAccount.displayName
             : null
 
+    /*
+     * ==========================================
+     * AGENT CONTEXT
+     * ==========================================
+     */
 
     const agentContext: AgentContext = {
         messenger: 'telegram',
@@ -436,6 +511,7 @@ export default function TelegramPage({
             id:
                 telegramAccount?.id?.toString() ??
                 'telegram-chat',
+
             title: 'Telegram',
         },
 
@@ -500,7 +576,9 @@ export default function TelegramPage({
                                 <button
                                     type="button"
                                     className="telegram-page__button telegram-page__button--secondary"
-                                    onClick={clearMessages}
+                                    onClick={
+                                        clearMessages
+                                    }
                                     disabled={
                                         dumping ||
                                         (
@@ -515,8 +593,12 @@ export default function TelegramPage({
                                 <button
                                     type="button"
                                     className="telegram-page__button"
-                                    onClick={handleParse}
-                                    disabled={dumping}
+                                    onClick={
+                                        handleParse
+                                    }
+                                    disabled={
+                                        dumping
+                                    }
                                 >
                                     {dumping
                                         ? 'Парсинг...'
@@ -538,51 +620,67 @@ export default function TelegramPage({
                                         Голосовые
                                     </div>
 
-                                    {voiceResults.map((voice) => (
-                                        <div
-                                            key={voice.id}
-                                            className="telegram-page__voice"
-                                        >
-                                            <div className="telegram-page__voice-meta">
-                                                <span>🎙</span>
-
-                                                <span>
-                                                {voice.id}
-                                            </span>
-
-                                                {voice.duration > 0 && (
+                                    {voiceResults.map(
+                                        (
+                                            voice,
+                                        ) => (
+                                            <div
+                                                key={
+                                                    voice.id
+                                                }
+                                                className="telegram-page__voice"
+                                            >
+                                                <div className="telegram-page__voice-meta">
                                                     <span>
-                                                    {voice.duration.toFixed(2)}
-                                                        с
-                                                </span>
+                                                        🎙
+                                                    </span>
+
+                                                    <span>
+                                                        {
+                                                            voice.id
+                                                        }
+                                                    </span>
+
+                                                    {voice.duration >
+                                                        0 && (
+                                                            <span>
+                                                            {voice.duration.toFixed(
+                                                                2,
+                                                            )}
+                                                                с
+                                                        </span>
+                                                        )}
+                                                </div>
+
+                                                {voice.success ? (
+                                                    <div className="telegram-page__voice-status">
+                                                        Загружено в память
+                                                    </div>
+                                                ) : (
+                                                    <div className="telegram-page__voice-error">
+                                                        {
+                                                            voice.error
+                                                        }
+                                                    </div>
                                                 )}
                                             </div>
+                                        ),
+                                    )}
+                                </div>
+                            )}
 
-                                            {voice.success ? (
-                                                <div className="telegram-page__voice-status">
-                                                    Загружено в память
-                                                </div>
-                                            ) : (
-                                                <div className="telegram-page__voice-error">
-                                                    {voice.error}
-                                                </div>
-                                            )}
+                            {!history &&
+                                !error && (
+                                    <div className="telegram-page__empty">
+                                        <div className="telegram-page__empty-title">
+                                            Сообщения не распарсены
                                         </div>
-                                    ))}
-                                </div>
-                            )}
 
-                            {!history && !error && (
-                                <div className="telegram-page__empty">
-                                    <div className="telegram-page__empty-title">
-                                        Сообщения не распарсены
+                                        <div className="telegram-page__empty-text">
+                                            Нажми «Получить 20 сообщений»
+                                        </div>
                                     </div>
-
-                                    <div className="telegram-page__empty-text">
-                                        Нажми «Получить 20 сообщений»
-                                    </div>
-                                </div>
-                            )}
+                                )}
 
                             {history && (
                                 <div className="telegram-page__result">
@@ -594,26 +692,34 @@ export default function TelegramPage({
 
                                             <div className="telegram-page__chat-info">
                                                 Сообщений:{' '}
-                                                {history.messages.length}
+                                                {
+                                                    history
+                                                        .messages
+                                                        .length
+                                                }
                                             </div>
                                         </div>
 
                                         <div className="telegram-page__voice-count">
                                             Voice:{' '}
-                                            {voices.length}
+                                            {
+                                                voices.length
+                                            }
                                         </div>
                                     </div>
 
                                     <pre className="telegram-page__json">
-                                    {json}
-                                </pre>
+                                        {json}
+                                    </pre>
                                 </div>
                             )}
                         </div>
                     </aside>
 
                     <AgentPanel
-                        context={agentContext}
+                        context={
+                            agentContext
+                        }
                     />
                 </div>
             </div>

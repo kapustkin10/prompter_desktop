@@ -12,9 +12,6 @@ function MessengersPage({
                     Мессенджеры
                 </h1>
 
-                <p className="page__description">
-                    Подключите свои мессенджеры к Prompter
-                </p>
             </header>
 
             <div className="messengers__grid">

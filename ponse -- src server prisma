@@ -1,0 +1,157 @@
+[35m.agents/skills/prisma-compute/references/sdk-api.md[m[36m:[m[32m39[m[36m:[m[1;31mToken[m naming differs by surface. `@prisma/cli app ...` uses `PRISMA_SERVICE_TOKEN` for non-interactive service-token auth. The SDK examples here use `PRISMA_API_TOKEN` as an application convention for passing a token into `createManagementApiClient`; the SDK itself only receives the `token` string.
+[35m.agents/skills/prisma-database-setup/references/sqlite.md[m[36m:[m[32m92[m[36m:[m     auth[1;31mToken[m: process.env.TURSO_AUTH_TOKEN,
+[35m.agents/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m47[m[36m:[m**1a. [1;31mToken[m in the user's prompt**
+[35m.agents/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m51[m[36m:[m**1b. [1;31mToken[m in the environment**
+[35m.agents/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m59[m[36m:[m> Create a service token in Prisma Console → Workspace Settings → Service [1;31mToken[ms.
+[35m.agents/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m249[m[36m:[m| 401 | `authentication-failed` | Service token is invalid or expired. Ask the user to create a new one in Console → Workspace Settings → Service [1;31mToken[ms. |
+[35m.agents/skills/prisma-postgres-setup/references/api-basics.md[m[36m:[m[32m91[m[36m:[m| 403 | `permission-denied` | [1;31mToken[m lacks required access |
+[35m.agents/skills/prisma-postgres-setup/references/api-basics.md[m[36m:[m[32m99[m[36m:[m- **401**: [1;31mToken[m is invalid or expired. Create a new service token in Console → Workspace Settings → Service [1;31mToken[ms.
+[35m.agents/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m5[m[36m:[m## Service [1;31mToken[ms
+[35m.agents/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m12[m[36m:[m2. Navigate to **Workspace Settings** → **Service [1;31mToken[ms**
+[35m.agents/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m13[m[36m:[m3. Click **Create [1;31mToken[m**
+[35m.agents/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m31[m[36m:[m### [1;31mToken[m scope
+[35m.agents/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m39[m[36m:[m- Rotate tokens periodically via Console → Workspace Settings → Service [1;31mToken[ms
+[35m.agents/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m38[m[36m:[m- `DELETE /v1/workspaces/{workspaceId}/service-tokens/{service[1;31mToken[mId}`
+[35m.agents/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m45[m[36m:[mimport { createManagementApiSdk, type [1;31mToken[mStorage } from '@prisma/management-api-sdk'
+[35m.agents/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m47[m[36m:[mconst tokenStorage: [1;31mToken[mStorage = {
+[35m.agents/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m48[m[36m:[m  async get[1;31mToken[ms() { return null },
+[35m.agents/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m49[m[36m:[m  async set[1;31mToken[ms(tokens) {},
+[35m.agents/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m50[m[36m:[m  async clear[1;31mToken[ms() {},
+[35m.claude/skills/prisma-compute/references/sdk-api.md[m[36m:[m[32m39[m[36m:[m[1;31mToken[m naming differs by surface. `@prisma/cli app ...` uses `PRISMA_SERVICE_TOKEN` for non-interactive service-token auth. The SDK examples here use `PRISMA_API_TOKEN` as an application convention for passing a token into `createManagementApiClient`; the SDK itself only receives the `token` string.
+[35m.claude/skills/prisma-database-setup/references/sqlite.md[m[36m:[m[32m92[m[36m:[m     auth[1;31mToken[m: process.env.TURSO_AUTH_TOKEN,
+[35m.claude/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m47[m[36m:[m**1a. [1;31mToken[m in the user's prompt**
+[35m.claude/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m51[m[36m:[m**1b. [1;31mToken[m in the environment**
+[35m.claude/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m59[m[36m:[m> Create a service token in Prisma Console → Workspace Settings → Service [1;31mToken[ms.
+[35m.claude/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m249[m[36m:[m| 401 | `authentication-failed` | Service token is invalid or expired. Ask the user to create a new one in Console → Workspace Settings → Service [1;31mToken[ms. |
+[35m.claude/skills/prisma-postgres-setup/references/api-basics.md[m[36m:[m[32m91[m[36m:[m| 403 | `permission-denied` | [1;31mToken[m lacks required access |
+[35m.claude/skills/prisma-postgres-setup/references/api-basics.md[m[36m:[m[32m99[m[36m:[m- **401**: [1;31mToken[m is invalid or expired. Create a new service token in Console → Workspace Settings → Service [1;31mToken[ms.
+[35m.claude/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m5[m[36m:[m## Service [1;31mToken[ms
+[35m.claude/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m12[m[36m:[m2. Navigate to **Workspace Settings** → **Service [1;31mToken[ms**
+[35m.claude/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m13[m[36m:[m3. Click **Create [1;31mToken[m**
+[35m.claude/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m31[m[36m:[m### [1;31mToken[m scope
+[35m.claude/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m39[m[36m:[m- Rotate tokens periodically via Console → Workspace Settings → Service [1;31mToken[ms
+[35m.claude/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m38[m[36m:[m- `DELETE /v1/workspaces/{workspaceId}/service-tokens/{service[1;31mToken[mId}`
+[35m.claude/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m45[m[36m:[mimport { createManagementApiSdk, type [1;31mToken[mStorage } from '@prisma/management-api-sdk'
+[35m.claude/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m47[m[36m:[mconst tokenStorage: [1;31mToken[mStorage = {
+[35m.claude/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m48[m[36m:[m  async get[1;31mToken[ms() { return null },
+[35m.claude/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m49[m[36m:[m  async set[1;31mToken[ms(tokens) {},
+[35m.claude/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m50[m[36m:[m  async clear[1;31mToken[ms() {},
+[35m.windsurf/skills/prisma-compute/references/sdk-api.md[m[36m:[m[32m39[m[36m:[m[1;31mToken[m naming differs by surface. `@prisma/cli app ...` uses `PRISMA_SERVICE_TOKEN` for non-interactive service-token auth. The SDK examples here use `PRISMA_API_TOKEN` as an application convention for passing a token into `createManagementApiClient`; the SDK itself only receives the `token` string.
+[35m.windsurf/skills/prisma-database-setup/references/sqlite.md[m[36m:[m[32m92[m[36m:[m     auth[1;31mToken[m: process.env.TURSO_AUTH_TOKEN,
+[35m.windsurf/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m47[m[36m:[m**1a. [1;31mToken[m in the user's prompt**
+[35m.windsurf/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m51[m[36m:[m**1b. [1;31mToken[m in the environment**
+[35m.windsurf/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m59[m[36m:[m> Create a service token in Prisma Console → Workspace Settings → Service [1;31mToken[ms.
+[35m.windsurf/skills/prisma-postgres-setup/SKILL.md[m[36m:[m[32m249[m[36m:[m| 401 | `authentication-failed` | Service token is invalid or expired. Ask the user to create a new one in Console → Workspace Settings → Service [1;31mToken[ms. |
+[35m.windsurf/skills/prisma-postgres-setup/references/api-basics.md[m[36m:[m[32m91[m[36m:[m| 403 | `permission-denied` | [1;31mToken[m lacks required access |
+[35m.windsurf/skills/prisma-postgres-setup/references/api-basics.md[m[36m:[m[32m99[m[36m:[m- **401**: [1;31mToken[m is invalid or expired. Create a new service token in Console → Workspace Settings → Service [1;31mToken[ms.
+[35m.windsurf/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m5[m[36m:[m## Service [1;31mToken[ms
+[35m.windsurf/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m12[m[36m:[m2. Navigate to **Workspace Settings** → **Service [1;31mToken[ms**
+[35m.windsurf/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m13[m[36m:[m3. Click **Create [1;31mToken[m**
+[35m.windsurf/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m31[m[36m:[m### [1;31mToken[m scope
+[35m.windsurf/skills/prisma-postgres-setup/references/auth.md[m[36m:[m[32m39[m[36m:[m- Rotate tokens periodically via Console → Workspace Settings → Service [1;31mToken[ms
+[35m.windsurf/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m38[m[36m:[m- `DELETE /v1/workspaces/{workspaceId}/service-tokens/{service[1;31mToken[mId}`
+[35m.windsurf/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m45[m[36m:[mimport { createManagementApiSdk, type [1;31mToken[mStorage } from '@prisma/management-api-sdk'
+[35m.windsurf/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m47[m[36m:[mconst tokenStorage: [1;31mToken[mStorage = {
+[35m.windsurf/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m48[m[36m:[m  async get[1;31mToken[ms() { return null },
+[35m.windsurf/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m49[m[36m:[m  async set[1;31mToken[ms(tokens) {},
+[35m.windsurf/skills/prisma-postgres/references/management-api-sdk.md[m[36m:[m[32m50[m[36m:[m  async clear[1;31mToken[ms() {},
+[35mprisma/migrations/20260821015358_init/migration.sql[m[36m:[m[32m41[m[36m:[m    "refresh[1;31mToken[mHash" TEXT NOT NULL,
+[35mprisma/schema.prisma[m[36m:[m[32m61[m[36m:[m    refresh[1;31mToken[mHash String
+[35mserver/api/index.ts[m[36m:[m[32m19[m[36m:[mimport { [1;31mToken[mService } from '../auth/[1;31mToken[mService'
+[35mserver/api/index.ts[m[36m:[m[32m59[m[36m:[m    new [1;31mToken[mService()
+[35mserver/api/index.ts[m[36m:[m[32m272[m[36m:[m                refresh[1;31mToken[m,
+[35mserver/api/index.ts[m[36m:[m[32m274[m[36m:[m                refresh[1;31mToken[m?: unknown
+[35mserver/api/index.ts[m[36m:[m[32m278[m[36m:[m                typeof refresh[1;31mToken[m !== 'string' ||
+[35mserver/api/index.ts[m[36m:[m[32m279[m[36m:[m                refresh[1;31mToken[m.length === 0
+[35mserver/api/index.ts[m[36m:[m[32m291[m[36m:[m                    refresh[1;31mToken[m,
+[35mserver/api/index.ts[m[36m:[m[32m321[m[36m:[m                refresh[1;31mToken[m,
+[35mserver/api/index.ts[m[36m:[m[32m323[m[36m:[m                refresh[1;31mToken[m?: unknown
+[35mserver/api/index.ts[m[36m:[m[32m327[m[36m:[m                typeof refresh[1;31mToken[m !== 'string' ||
+[35mserver/api/index.ts[m[36m:[m[32m328[m[36m:[m                refresh[1;31mToken[m.length === 0
+[35mserver/api/index.ts[m[36m:[m[32m340[m[36m:[m                    refresh[1;31mToken[m,
+[35mserver/api/middleware/auth.ts[m[36m:[m[32m8[m[36m:[m    [1;31mToken[mService,
+[35mserver/api/middleware/auth.ts[m[36m:[m[32m9[m[36m:[m} from '../../auth/[1;31mToken[mService'
+[35mserver/api/middleware/auth.ts[m[36m:[m[32m12[m[36m:[m    new [1;31mToken[mService()
+[35mserver/api/middleware/auth.ts[m[36m:[m[32m42[m[36m:[m            tokenService.verifyAccess[1;31mToken[m(
+[35mserver/auth/AuthService.ts[m[36m:[m[32m33[m[36m:[m            access[1;31mToken[m:
+[35mserver/auth/AuthService.ts[m[36m:[m[32m34[m[36m:[m            session.access[1;31mToken[m,
+[35mserver/auth/AuthService.ts[m[36m:[m[32m35[m[36m:[m            refresh[1;31mToken[m:
+[35mserver/auth/AuthService.ts[m[36m:[m[32m36[m[36m:[m            session.refresh[1;31mToken[m,
+[35mserver/auth/AuthService.ts[m[36m:[m[32m63[m[36m:[m            access[1;31mToken[m:
+[35mserver/auth/AuthService.ts[m[36m:[m[32m64[m[36m:[m            session.access[1;31mToken[m,
+[35mserver/auth/AuthService.ts[m[36m:[m[32m65[m[36m:[m            refresh[1;31mToken[m:
+[35mserver/auth/AuthService.ts[m[36m:[m[32m66[m[36m:[m            session.refresh[1;31mToken[m,
+[35mserver/auth/AuthService.ts[m[36m:[m[32m73[m[36m:[m        refresh[1;31mToken[m: string,
+[35mserver/auth/AuthService.ts[m[36m:[m[32m76[m[36m:[m            refresh[1;31mToken[m,
+[35mserver/auth/AuthService.ts[m[36m:[m[32m81[m[36m:[m        refresh[1;31mToken[m: string,
+[35mserver/auth/AuthService.ts[m[36m:[m[32m84[m[36m:[m            refresh[1;31mToken[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m6[m[36m:[m    [1;31mToken[mService,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m7[m[36m:[m} from './[1;31mToken[mService'
+[35mserver/auth/SessionService.ts[m[36m:[m[32m15[m[36m:[m        [1;31mToken[mService,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m25[m[36m:[m                refresh[1;31mToken[mHash: '',
+[35mserver/auth/SessionService.ts[m[36m:[m[32m38[m[36m:[m        const refresh[1;31mToken[m =
+[35mserver/auth/SessionService.ts[m[36m:[m[32m39[m[36m:[m            this.tokenService.createRefresh[1;31mToken[m(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m44[m[36m:[m        const refresh[1;31mToken[mHash =
+[35mserver/auth/SessionService.ts[m[36m:[m[32m45[m[36m:[m            this.tokenService.hash[1;31mToken[m(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m46[m[36m:[m                refresh[1;31mToken[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m50[m[36m:[m            .updateRefresh[1;31mToken[mHash(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m52[m[36m:[m                refresh[1;31mToken[mHash,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m55[m[36m:[m        const access[1;31mToken[m =
+[35mserver/auth/SessionService.ts[m[36m:[m[32m56[m[36m:[m            this.tokenService.createAccess[1;31mToken[m(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m61[m[36m:[m            access[1;31mToken[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m62[m[36m:[m            refresh[1;31mToken[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m69[m[36m:[m        refresh[1;31mToken[m: string,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m72[m[36m:[m            this.tokenService.verifyRefresh[1;31mToken[m(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m73[m[36m:[m                refresh[1;31mToken[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m102[m[36m:[m        const refresh[1;31mToken[mHash =
+[35mserver/auth/SessionService.ts[m[36m:[m[32m103[m[36m:[m            this.tokenService.hash[1;31mToken[m(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m104[m[36m:[m                refresh[1;31mToken[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m108[m[36m:[m            refresh[1;31mToken[mHash !==
+[35mserver/auth/SessionService.ts[m[36m:[m[32m109[m[36m:[m            session.refresh[1;31mToken[mHash
+[35mserver/auth/SessionService.ts[m[36m:[m[32m116[m[36m:[m        const access[1;31mToken[m =
+[35mserver/auth/SessionService.ts[m[36m:[m[32m117[m[36m:[m            this.tokenService.createAccess[1;31mToken[m(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m122[m[36m:[m            access[1;31mToken[m,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m127[m[36m:[m        refresh[1;31mToken[m: string,
+[35mserver/auth/SessionService.ts[m[36m:[m[32m130[m[36m:[m            this.tokenService.verifyRefresh[1;31mToken[m(
+[35mserver/auth/SessionService.ts[m[36m:[m[32m131[m[36m:[m                refresh[1;31mToken[m,
+[35mserver/auth/TokenService.ts[m[36m:[m[32m6[m[36m:[mexport interface Access[1;31mToken[mPayload {
+[35mserver/auth/TokenService.ts[m[36m:[m[32m10[m[36m:[mexport interface Refresh[1;31mToken[mPayload {
+[35mserver/auth/TokenService.ts[m[36m:[m[32m15[m[36m:[mexport class [1;31mToken[mService {
+[35mserver/auth/TokenService.ts[m[36m:[m[32m16[m[36m:[m    createAccess[1;31mToken[m(
+[35mserver/auth/TokenService.ts[m[36m:[m[32m19[m[36m:[m        const payload: Access[1;31mToken[mPayload = {
+[35mserver/auth/TokenService.ts[m[36m:[m[32m32[m[36m:[m    createRefresh[1;31mToken[m(
+[35mserver/auth/TokenService.ts[m[36m:[m[32m36[m[36m:[m        const payload: Refresh[1;31mToken[mPayload = {
+[35mserver/auth/TokenService.ts[m[36m:[m[32m50[m[36m:[m    verifyAccess[1;31mToken[m(
+[35mserver/auth/TokenService.ts[m[36m:[m[32m52[m[36m:[m    ): Access[1;31mToken[mPayload {
+[35mserver/auth/TokenService.ts[m[36m:[m[32m56[m[36m:[m        ) as Access[1;31mToken[mPayload
+[35mserver/auth/TokenService.ts[m[36m:[m[32m59[m[36m:[m    verifyRefresh[1;31mToken[m(
+[35mserver/auth/TokenService.ts[m[36m:[m[32m61[m[36m:[m    ): Refresh[1;31mToken[mPayload {
+[35mserver/auth/TokenService.ts[m[36m:[m[32m65[m[36m:[m        ) as Refresh[1;31mToken[mPayload
+[35mserver/auth/TokenService.ts[m[36m:[m[32m68[m[36m:[m    hash[1;31mToken[m(
+[35mserver/database/repositories/SessionRepository.ts[m[36m:[m[32m5[m[36m:[m    refresh[1;31mToken[mHash: string
+[35mserver/database/repositories/SessionRepository.ts[m[36m:[m[32m18[m[36m:[m                refresh[1;31mToken[mHash:
+[35mserver/database/repositories/SessionRepository.ts[m[36m:[m[32m19[m[36m:[m                data.refresh[1;31mToken[mHash,
+[35mserver/database/repositories/SessionRepository.ts[m[36m:[m[32m37[m[36m:[m    async updateRefresh[1;31mToken[mHash(
+[35mserver/database/repositories/SessionRepository.ts[m[36m:[m[32m39[m[36m:[m        refresh[1;31mToken[mHash: string,
+[35mserver/database/repositories/SessionRepository.ts[m[36m:[m[32m47[m[36m:[m                refresh[1;31mToken[mHash,
+[35msrc/app/components/auth/LoginScreen.tsx[m[36m:[m[32m9[m[36m:[m    access[1;31mToken[m: string
+[35msrc/app/components/auth/LoginScreen.tsx[m[36m:[m[32m10[m[36m:[m    refresh[1;31mToken[m: string
+[35msrc/app/components/auth/LoginScreen.tsx[m[36m:[m[32m85[m[36m:[m                    'access[1;31mToken[m' in data &&
+[35msrc/app/components/auth/LoginScreen.tsx[m[36m:[m[32m86[m[36m:[m                    'refresh[1;31mToken[m' in data
+[35msrc/app/components/auth/LoginScreen.tsx[m[36m:[m[32m96[m[36m:[m                data.access[1;31mToken[m,
+[35msrc/app/components/auth/LoginScreen.tsx[m[36m:[m[32m101[m[36m:[m                data.refresh[1;31mToken[m,
+[35msrc/app/components/auth/RegisterScreen.tsx[m[36m:[m[32m9[m[36m:[m    access[1;31mToken[m: string
+[35msrc/app/components/auth/RegisterScreen.tsx[m[36m:[m[32m10[m[36m:[m    refresh[1;31mToken[m: string
+[35msrc/app/components/auth/RegisterScreen.tsx[m[36m:[m[32m111[m[36m:[m                    'access[1;31mToken[m' in data &&
+[35msrc/app/components/auth/RegisterScreen.tsx[m[36m:[m[32m112[m[36m:[m                    'refresh[1;31mToken[m' in data
+[35msrc/app/components/auth/RegisterScreen.tsx[m[36m:[m[32m122[m[36m:[m                data.access[1;31mToken[m,
+[35msrc/app/components/auth/RegisterScreen.tsx[m[36m:[m[32m127[m[36m:[m                data.refresh[1;31mToken[m,
+[35msrc/app/components/auth/TokenScreen.tsx[m[36m:[m[32m3[m[36m:[mimport './[1;31mToken[mScreen.css'
+[35msrc/app/components/auth/TokenScreen.tsx[m[36m:[m[32m5[m[36m:[minterface [1;31mToken[mScreenProps {
+[35msrc/app/components/auth/TokenScreen.tsx[m[36m:[m[32m11[m[36m:[mfunction [1;31mToken[mScreen({
+[35msrc/app/components/auth/TokenScreen.tsx[m[36m:[m[32m13[m[36m:[m                     }: [1;31mToken[mScreenProps) {
+[35msrc/app/components/auth/TokenScreen.tsx[m[36m:[m[32m14[m[36m:[m    const [token, set[1;31mToken[m] = useState('')
+[35msrc/app/components/auth/TokenScreen.tsx[m[36m:[m[32m52[m[36m:[m                        set[1;31mToken[m(event.target.value)
+[35msrc/app/components/auth/TokenScreen.tsx[m[36m:[m[32m81[m[36m:[mexport default [1;31mToken[mScreen
+[35msrc/shared/types/auth.ts[m[36m:[m[32m1[m[36m:[mexport interface [1;31mToken[m {
+[35msrc/shared/types/auth.ts[m[36m:[m[32m10[m[36m:[mexport interface [1;31mToken[mResponse {

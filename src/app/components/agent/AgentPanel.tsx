@@ -3,7 +3,6 @@ import { useState } from 'react'
 import './AgentPanel.css'
 
 import {
-    createToken,
     sendAgentMessage,
 } from '../../../ai/providers/agentApi'
 
@@ -18,17 +17,10 @@ interface AgentPanelProps {
 function AgentPanel({
                         context,
                     }: AgentPanelProps) {
-    const [prompt, setPrompt] =
-        useState('')
-
-    const [answer, setAnswer] =
-        useState('')
-
-    const [loading, setLoading] =
-        useState(false)
-
-    const [error, setError] =
-        useState('')
+    const [prompt, setPrompt] = useState('')
+    const [answer, setAnswer] = useState('')
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
 
     const handleGenerate = async () => {
         if (!prompt.trim() || loading) {
@@ -40,31 +32,14 @@ function AgentPanel({
         setAnswer('')
 
         try {
-            let token =
-                localStorage.getItem(
-                    'prompter-token',
-                )
+            const result = await sendAgentMessage(
+                prompt,
+                context,
+            )
 
-            if (!token) {
-                const tokenResponse =
-                    await createToken()
-
-                token = tokenResponse.token
-
-                localStorage.setItem(
-                    'prompter-token',
-                    token,
-                )
-            }
-
-            const result =
-                await sendAgentMessage(
-                    token,
-                    prompt,
-                    context,
-                )
-
-            setAnswer(result.suggestions.join('\n\n'))
+            setAnswer(
+                result.suggestions.join('\n\n'),
+            )
         } catch (requestError) {
             setError(
                 requestError instanceof Error
@@ -118,8 +93,7 @@ function AgentPanel({
                                     key={index}
                                 >
                                     <span className="agent-panel__message-role">
-                                        {message.role ===
-                                        'user'
+                                        {message.role === 'user'
                                             ? 'Пользователь'
                                             : 'AI'}
                                     </span>
@@ -163,11 +137,9 @@ function AgentPanel({
             <div className="agent-panel__input">
                 <textarea
                     value={prompt}
-                    onChange={(event) =>
-                        setPrompt(
-                            event.target.value,
-                        )
-                    }
+                    onChange={(event) => {
+                        setPrompt(event.target.value)
+                    }}
                     placeholder="Что сделать с этим диалогом?"
                     rows={4}
                     disabled={loading}
@@ -180,9 +152,7 @@ function AgentPanel({
                         loading ||
                         !prompt.trim()
                     }
-                    onClick={
-                        handleGenerate
-                    }
+                    onClick={handleGenerate}
                 >
                     {loading
                         ? 'Генерация...'
@@ -212,11 +182,11 @@ function AgentPanel({
                         <button
                             type="button"
                             className="agent-panel__copy"
-                            onClick={() =>
+                            onClick={() => {
                                 navigator.clipboard.writeText(
                                     answer,
                                 )
-                            }
+                            }}
                         >
                             Копировать
                         </button>

@@ -33,8 +33,6 @@
 }
 
 .sidebar__brand-mark {
-    width: 30px;
-    height: 30px;
 
     display: flex;
     align-items: center;
@@ -42,11 +40,14 @@
 
     border-radius: 9px;
 
-    background: #ffffff;
-    color: #111318;
+}
 
-    font-size: 15px;
-    font-weight: 800;
+.sidebar__brand-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
 }
 
 .sidebar__brand-name {

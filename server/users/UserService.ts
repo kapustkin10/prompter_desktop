@@ -70,10 +70,30 @@ export class UserService {
         const normalizedEmail =
             email.trim().toLowerCase()
 
+        console.log(
+            '[AUTH] email:',
+            normalizedEmail,
+        )
+
         const user =
             await this.userRepository.findByEmail(
                 normalizedEmail,
             )
+
+        console.log(
+            '[AUTH] user:',
+            user
+                ? {
+                    id: user.id,
+                    email: user.email,
+                    hasPassword: Boolean(
+                        user.password,
+                    ),
+                    passwordLength:
+                    user.password?.length,
+                }
+                : null,
+        )
 
         if (!user) {
             throw new Error(
@@ -92,6 +112,11 @@ export class UserService {
                 password,
                 user.password,
             )
+
+        console.log(
+            '[AUTH] password valid:',
+            valid,
+        )
 
         if (!valid) {
             throw new Error(

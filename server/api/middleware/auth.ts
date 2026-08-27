@@ -11,13 +11,16 @@ import {
 const tokenService =
     new TokenService()
 
-export interface AuthenticatedRequest
-    extends Request {
-    userId?: string
+declare global {
+    namespace Express {
+        interface Request {
+            userId?: string
+        }
+    }
 }
 
 export function requireAuth(
-    request: AuthenticatedRequest,
+    request: Request,
     response: Response,
     next: NextFunction,
 ) {
@@ -37,6 +40,14 @@ export function requireAuth(
             ? authHeader.slice(7)
             : authHeader
 
+    if (!token) {
+        response.status(401).json({
+            error: 'Authentication required',
+        })
+
+        return
+    }
+
     try {
         const payload =
             tokenService.verifyAccessToken(
@@ -47,9 +58,15 @@ export function requireAuth(
             payload.userId
 
         next()
-    } catch {
+    } catch (error) {
+        console.error(
+            '[AUTH] JWT verification failed:',
+            error,
+        )
+
         response.status(401).json({
-            error: 'Invalid or expired token',
+            error:
+                'Invalid or expired token',
         })
     }
 }

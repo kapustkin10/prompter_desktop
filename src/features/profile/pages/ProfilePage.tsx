@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import { apiFetch } from '../../../../src/app/components/api/apiClient.ts'
+
 interface Profile {
     id: string
     email: string
@@ -27,29 +29,13 @@ function ProfilePage({
 
     useEffect(() => {
         const loadProfile = async () => {
-            const token =
-                localStorage.getItem(
-                    'prompter-access-token',
-                )
 
-            if (!token) {
-                onLogout()
-                return
-            }
 
             try {
-                const response = await fetch(
-                    'http://localhost:3000/users/me',
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`,
-                        },
-                    },
-                )
+                const response =
+                    await apiFetch('/users/me')
 
-                if (
-                    response.status === 401
-                ) {
+                if (response.status === 401) {
                     onLogout()
                     return
                 }
@@ -61,7 +47,7 @@ function ProfilePage({
                 }
 
                 const data =
-                    await response.json()
+                    (await response.json()) as Profile
 
                 setProfile(data)
             } catch (err) {
@@ -81,7 +67,9 @@ function ProfilePage({
     if (loading) {
         return (
             <div className="profile-page">
-                Загрузка профиля...
+                <div className="profile-loading">
+                    Загрузка профиля...
+                </div>
             </div>
         )
     }
@@ -89,14 +77,27 @@ function ProfilePage({
     if (error) {
         return (
             <div className="profile-page">
-                <p>{error}</p>
+                <div className="profile-header">
+                    <h1>Профиль</h1>
+                    <p>
+                        Не удалось загрузить данные
+                    </p>
+                </div>
 
-                <button
-                    type="button"
-                    onClick={onLogout}
-                >
-                    Выйти
-                </button>
+                <div className="profile-card">
+                    <div className="profile-error">
+                        {error}
+                    </div>
+
+                    <div className="profile-actions">
+                        <button
+                            type="button"
+                            onClick={onLogout}
+                        >
+                            Выйти
+                        </button>
+                    </div>
+                </div>
             </div>
         )
     }
@@ -105,34 +106,88 @@ function ProfilePage({
         return null
     }
 
+    const avatarLetter =
+        profile.name
+            .trim()
+            .charAt(0)
+            .toUpperCase() || '?'
+
     return (
         <div className="profile-page">
-            <h1>Профиль</h1>
-
-            <div>
-                <strong>
-                    {profile.name}
-                </strong>
-
-                <p>{profile.email}</p>
-
-                {profile.bio && (
-                    <p>{profile.bio}</p>
-                )}
-
-                {profile.hobbies && (
-                    <p>
-                        {profile.hobbies}
-                    </p>
-                )}
+            <div className="profile-header">
+                <h1>Профиль</h1>
             </div>
 
-            <button
-                type="button"
-                onClick={onLogout}
-            >
-                Выйти
-            </button>
+            <div className="profile-card">
+                <div className="profile-avatar">
+                    {profile.avatarUrl ? (
+                        <img
+                            src={profile.avatarUrl}
+                            alt={profile.name}
+                        />
+                    ) : (
+                        avatarLetter
+                    )}
+                </div>
+
+                <div className="profile-fields">
+                    <label>
+                        <span>Имя</span>
+
+                        <input
+                            type="text"
+                            value={profile.name}
+                            disabled
+                        />
+                    </label>
+
+                    <label>
+                        <span>Email</span>
+
+                        <input
+                            type="email"
+                            value={profile.email}
+                            disabled
+                        />
+                    </label>
+
+                    <label>
+                        <span>О себе</span>
+
+                        <textarea
+                            value={
+                                profile.bio ?? ''
+                            }
+                            placeholder="Расскажите немного о себе"
+                            disabled
+                            rows={4}
+                        />
+                    </label>
+
+                    <label>
+                        <span>Интересы</span>
+
+                        <textarea
+                            value={
+                                profile.hobbies ??
+                                ''
+                            }
+                            placeholder="Ваши интересы"
+                            disabled
+                            rows={3}
+                        />
+                    </label>
+                </div>
+
+                <div className="profile-actions">
+                    <button
+                        type="button"
+                        onClick={onLogout}
+                    >
+                        Выйти
+                    </button>
+                </div>
+            </div>
         </div>
     )
 }
