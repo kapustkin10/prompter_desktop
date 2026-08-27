@@ -1,8 +1,9 @@
 import {
     app,
     BrowserWindow,
-    shell,
     ipcMain,
+    shell,
+    webContents,
 } from 'electron'
 
 import {
@@ -12,9 +13,22 @@ import {
 import path from 'node:path'
 
 
+console.log(
+    '========== PROMPTER ELECTRON MAIN STARTED ==========',
+)
+
+
+/*
+ * =========================================================
+ * PATHS
+ * =========================================================
+ */
+
 const __dirname =
     path.dirname(
-        fileURLToPath(import.meta.url),
+        fileURLToPath(
+            import.meta.url,
+        ),
     )
 
 
@@ -26,14 +40,7 @@ process.env.APP_ROOT =
 
 
 export const VITE_DEV_SERVER_URL =
-    process.env['VITE_DEV_SERVER_URL']
-
-
-export const MAIN_DIST =
-    path.join(
-        process.env.APP_ROOT,
-        'dist-electron',
-    )
+    process.env.VITE_DEV_SERVER_URL
 
 
 export const RENDERER_DIST =
@@ -52,33 +59,39 @@ process.env.VITE_PUBLIC =
         : RENDERER_DIST
 
 
-let win: BrowserWindow | null = null
+/*
+ * =========================================================
+ * WINDOW
+ * =========================================================
+ */
+
+let win:
+    BrowserWindow | null = null
 
 
 /*
- * ==========================================
- * EXTERNAL URL
- * ==========================================
+ * =========================================================
+ * HELPERS
+ * =========================================================
  */
 
-function isExternalHttpUrl(
+function isHttpUrl(
     url: string,
 ): boolean {
-    return /^https?:\/\//i.test(url)
+
+    return /^https?:\/\//i.test(
+        url,
+    )
 }
 
 
 function openExternalUrl(
     url: string,
 ): void {
-    if (
-        !isExternalHttpUrl(url)
-    ) {
-        console.warn(
-            '[EXTERNAL] blocked:',
-            url,
-        )
 
+    if (
+        !isHttpUrl(url)
+    ) {
         return
     }
 
@@ -89,69 +102,608 @@ function openExternalUrl(
     )
 
 
-    void shell.openExternal(url)
+    void shell.openExternal(
+        url,
+    )
 }
 
 
 /*
- * ==========================================
- * IPC
- * ==========================================
+ * =========================================================
+ * PROMPTER WINDOW FOCUS
+ * =========================================================
+ */
+
+function focusPrompterWindow(): void {
+
+    if (
+        !win ||
+        win.isDestroyed()
+    ) {
+
+        console.error(
+            '[PROMPTER] window unavailable',
+        )
+
+        return
+    }
+
+
+    console.log(
+        '[PROMPTER] bringing window to front',
+    )
+
+
+    if (
+        win.isMinimized()
+    ) {
+        win.restore()
+    }
+
+
+    if (
+        !win.isVisible()
+    ) {
+        win.show()
+    }
+
+
+    app.focus({
+        steal: true,
+    })
+
+
+    win.setAlwaysOnTop(
+        true,
+    )
+
+
+    win.show()
+
+    win.focus()
+
+    win.moveTop()
+
+
+    setTimeout(
+        () => {
+
+            if (
+                !win ||
+                win.isDestroyed()
+            ) {
+                return
+            }
+
+
+            win.setAlwaysOnTop(
+                false,
+            )
+
+
+            app.focus({
+                steal: true,
+            })
+
+
+            win.show()
+
+            win.focus()
+
+            win.moveTop()
+
+        },
+        150,
+    )
+}
+
+
+/*
+ * =========================================================
+ * TELEGRAM GUEST
+ * =========================================================
+ */
+
+function setupTelegramGuest(
+    guest: Electron.WebContents,
+): void {
+
+    console.log(
+        '========== TELEGRAM GUEST SETUP ==========',
+    )
+
+
+    console.log(
+        '[MAIN] Telegram guest ID:',
+        guest.id,
+    )
+
+
+    console.log(
+        '[MAIN] Telegram URL:',
+        guest.getURL(),
+    )
+
+
+    /*
+     * -----------------------------------------------------
+     * EXTERNAL LINKS
+     * -----------------------------------------------------
+     */
+
+    guest.setWindowOpenHandler(
+        ({
+             url,
+         }) => {
+
+            console.log(
+                '[TELEGRAM] window-open:',
+                url,
+            )
+
+
+            if (
+                isHttpUrl(url)
+            ) {
+
+                openExternalUrl(
+                    url,
+                )
+            }
+
+
+            return {
+                action:
+                    'deny',
+            }
+        },
+    )
+
+
+    /*
+     * -----------------------------------------------------
+     * NAVIGATION
+     * -----------------------------------------------------
+     */
+
+    guest.on(
+        'will-navigate',
+        (
+            event,
+            url,
+        ) => {
+
+            console.log(
+                '[TELEGRAM] will-navigate:',
+                url,
+            )
+
+
+            if (
+                url.startsWith(
+                    'https://web.telegram.org/',
+                )
+            ) {
+
+                return
+            }
+
+
+            if (
+                isHttpUrl(url)
+            ) {
+
+                event.preventDefault()
+
+                openExternalUrl(
+                    url,
+                )
+            }
+        },
+    )
+
+
+    /*
+     * -----------------------------------------------------
+     * CONSOLE
+     * -----------------------------------------------------
+     */
+
+    guest.on(
+        'console-message',
+        (
+            _event,
+            level,
+            message,
+            line,
+            sourceId,
+        ) => {
+
+            console.log(
+                '[TELEGRAM WEBVIEW CONSOLE]',
+                {
+                    level,
+                    message,
+                    line,
+                    sourceId,
+                },
+            )
+        },
+    )
+
+
+    /*
+     * -----------------------------------------------------
+     * LOADING
+     * -----------------------------------------------------
+ */
+
+    guest.on(
+        'did-start-loading',
+        () => {
+
+            console.log(
+                '[TELEGRAM] guest did-start-loading',
+            )
+        },
+    )
+
+
+    guest.on(
+        'dom-ready',
+        () => {
+
+            console.log(
+                '[TELEGRAM] guest dom-ready',
+            )
+        },
+    )
+
+
+    guest.on(
+        'did-stop-loading',
+        () => {
+
+            console.log(
+                '[TELEGRAM] guest did-stop-loading',
+            )
+        },
+    )
+
+
+    /*
+     * -----------------------------------------------------
+     * NAVIGATION
+     * -----------------------------------------------------
+ */
+
+    guest.on(
+        'did-navigate',
+        (
+            _event,
+            url,
+        ) => {
+
+            console.log(
+                '[TELEGRAM] guest did-navigate:',
+                url,
+            )
+        },
+    )
+
+
+    guest.on(
+        'did-navigate-in-page',
+        (
+            _event,
+            url,
+            isMainFrame,
+        ) => {
+
+            console.log(
+                '[TELEGRAM] guest did-navigate-in-page:',
+                {
+                    url,
+                    isMainFrame,
+                },
+            )
+        },
+    )
+
+
+    guest.on(
+        'did-fail-load',
+        (
+            _event,
+            errorCode,
+            errorDescription,
+            validatedURL,
+            isMainFrame,
+        ) => {
+
+            console.error(
+                '[TELEGRAM] guest did-fail-load:',
+                {
+                    errorCode,
+                    errorDescription,
+                    validatedURL,
+                    isMainFrame,
+                },
+            )
+        },
+    )
+
+
+    /*
+     * -----------------------------------------------------
+     * TELEGRAM NOTIFICATION CLICK
+     * -----------------------------------------------------
+     */
+
+    guest.on(
+        'ipc-message',
+        (
+            _event,
+            channel,
+            ...args
+        ) => {
+
+            if (
+                channel !==
+                'telegram-notification-click'
+            ) {
+                return
+            }
+
+
+            console.log(
+                '========================================',
+            )
+
+
+            console.log(
+                '[TELEGRAM] NOTIFICATION CLICK',
+            )
+
+
+            console.log(
+                '[TELEGRAM] payload:',
+                args[0],
+            )
+
+
+            console.log(
+                '========================================',
+            )
+
+
+            focusPrompterWindow()
+        },
+    )
+}
+
+
+/*
+ * =========================================================
+ * TELEGRAM NOTIFICATION CREATED
+ * =========================================================
+ *
+ * Это новое событие.
+ *
+ * preload Telegram WebView отправляет его,
+ * когда создаётся Notification.
+ *
+ * =========================================================
  */
 
 ipcMain.on(
-    'open-external-url',
+    'telegram-notification-created',
     (
         _event,
-        url: string,
+        payload: unknown,
     ) => {
-        if (
-            typeof url !== 'string'
-        ) {
-            return
-        }
+
+        console.log(
+            '========================================',
+        )
 
 
-        openExternalUrl(url)
+        console.log(
+            '[TELEGRAM] NOTIFICATION CREATED',
+        )
+
+
+        console.log(
+            '[TELEGRAM] payload:',
+            payload,
+        )
+
+
+        console.log(
+            '========================================',
+        )
+
+
+        /*
+         * Сразу открываем Prompter.
+         *
+         * Здесь НЕ нужен клик.
+         */
+
+        focusPrompterWindow()
     },
 )
 
 
 /*
- * ==========================================
+ * =========================================================
+ * TELEGRAM WEBVIEW READY
+ * =========================================================
+ */
+
+ipcMain.on(
+    'telegram-webview-ready',
+    (
+        _event,
+        webContentsId: number,
+    ) => {
+
+        console.log(
+            '========== TELEGRAM WEBVIEW READY ==========',
+        )
+
+
+        console.log(
+            '[MAIN] TELEGRAM WEBVIEW ID:',
+            webContentsId,
+        )
+
+
+        const guest =
+            webContents.fromId(
+                webContentsId,
+            )
+
+
+        if (!guest) {
+
+            console.error(
+                '[MAIN] TELEGRAM GUEST NOT FOUND:',
+                webContentsId,
+            )
+
+            return
+        }
+
+
+        console.log(
+            '[MAIN] TELEGRAM GUEST FOUND:',
+            guest.id,
+        )
+
+
+        console.log(
+            '[MAIN] TELEGRAM URL:',
+            guest.getURL(),
+        )
+
+
+        if (
+            guest.isDestroyed()
+        ) {
+            return
+        }
+
+
+        setupTelegramGuest(
+            guest,
+        )
+    },
+)
+
+
+/*
+ * =========================================================
+ * DIRECT NOTIFICATION CLICK
+ * =========================================================
+ */
+
+ipcMain.on(
+    'telegram-notification-click',
+    (
+        _event,
+        payload: unknown,
+    ) => {
+
+        console.log(
+            '========================================',
+        )
+
+
+        console.log(
+            '[PROMPTER] TELEGRAM NOTIFICATION CLICK',
+        )
+
+
+        console.log(
+            '[PROMPTER] payload:',
+            payload,
+        )
+
+
+        console.log(
+            '========================================',
+        )
+
+
+        focusPrompterWindow()
+
+
+        if (
+            win &&
+            !win.isDestroyed()
+        ) {
+
+            win.webContents.send(
+                'telegram-notification-click',
+                payload,
+            )
+        }
+    },
+)
+
+
+/*
+ * =========================================================
  * CREATE WINDOW
- * ==========================================
+ * =========================================================
  */
 
 function createWindow(): void {
-    win = new BrowserWindow({
-        width: 1440,
-        height: 900,
 
-        minWidth: 1100,
-        minHeight: 700,
+    win =
+        new BrowserWindow({
 
-        backgroundColor: '#0b0d11',
+            width:
+                1440,
 
-        webPreferences: {
-            preload: path.join(
-                __dirname,
-                'preload.mjs',
-            ),
+            height:
+                900,
 
-            contextIsolation: true,
-            nodeIntegration: false,
+            minWidth:
+                1100,
 
-            webviewTag: true,
-        },
-    })
+            minHeight:
+                700,
+
+            backgroundColor:
+                '#0b0d11',
+
+            webPreferences: {
+
+                preload:
+                    path.join(
+                        __dirname,
+                        'preload.mjs',
+                    ),
+
+                contextIsolation:
+                    true,
+
+                nodeIntegration:
+                    false,
+
+                webviewTag:
+                    true,
+            },
+        })
 
 
     /*
-     * ======================================
+     * -----------------------------------------------------
      * MENU
-     * ======================================
-     */
+     * -----------------------------------------------------
+ */
 
     win.setMenuBarVisibility(
         false,
@@ -159,18 +711,16 @@ function createWindow(): void {
 
 
     /*
-     * ======================================
-     * MAIN WINDOW
-     *
-     * Обработка window.open()
-     * самого приложения.
-     * ======================================
-     */
+     * -----------------------------------------------------
+     * MAIN WINDOW LINKS
+     * -----------------------------------------------------
+ */
 
     win.webContents.setWindowOpenHandler(
         ({
              url,
          }) => {
+
             console.log(
                 '[MAIN] window-open:',
                 url,
@@ -178,27 +728,22 @@ function createWindow(): void {
 
 
             if (
-                isExternalHttpUrl(url)
+                isHttpUrl(url)
             ) {
-                openExternalUrl(url)
+
+                openExternalUrl(
+                    url,
+                )
             }
 
 
             return {
-                action: 'deny',
+                action:
+                    'deny',
             }
         },
     )
 
-
-    /*
-     * ======================================
-     * MAIN WINDOW NAVIGATION
-     *
-     * Это относится к самому Prompter,
-     * НЕ к Telegram WebView.
-     * ======================================
-     */
 
     win.webContents.on(
         'will-navigate',
@@ -206,16 +751,12 @@ function createWindow(): void {
             event,
             url,
         ) => {
+
             console.log(
                 '[MAIN] will-navigate:',
                 url,
             )
 
-
-            /*
-             * Разрешаем навигацию внутри
-             * текущего приложения.
-             */
 
             if (
                 VITE_DEV_SERVER_URL &&
@@ -227,10 +768,6 @@ function createWindow(): void {
             }
 
 
-            /*
-             * Production renderer.
-             */
-
             if (
                 !VITE_DEV_SERVER_URL &&
                 url.startsWith(
@@ -241,28 +778,24 @@ function createWindow(): void {
             }
 
 
-            /*
-             * Всё остальное —
-             * внешний URL.
-             */
-
             if (
-                isExternalHttpUrl(url)
+                isHttpUrl(url)
             ) {
+
                 event.preventDefault()
 
-                openExternalUrl(url)
+                openExternalUrl(
+                    url,
+                )
             }
         },
     )
 
 
     /*
-     * ======================================
-     * TELEGRAM WEBVIEW
-     *
-     * Самая важная часть.
-     * ======================================
+     * -----------------------------------------------------
+     * WEBVIEW ATTACH
+     * -----------------------------------------------------
      */
 
     win.webContents.on(
@@ -271,230 +804,36 @@ function createWindow(): void {
             _event,
             guestContents,
         ) => {
+
             console.log(
-                '[WEBVIEW] Telegram attached',
+                '========== DID ATTACH WEBVIEW ==========',
             )
 
 
-            /*
-             * ==================================
-             * POPUPS / TARGET=_BLANK
-             * ==================================
-             *
-             * Telegram Web K может открывать
-             * ссылки через window.open().
-             *
-             * Этот handler работает именно
-             * для WebView, а не для основного
-             * окна Electron.
-             */
-
-            guestContents.setWindowOpenHandler(
-                ({
-                     url,
-                 }) => {
-                    console.log(
-                        '[WEBVIEW] window-open:',
-                        url,
-                    )
-
-
-                    if (
-                        isExternalHttpUrl(url)
-                    ) {
-                        openExternalUrl(url)
-                    }
-
-
-                    /*
-                     * Не создаём окно внутри
-                     * Prompter.
-                     */
-
-                    return {
-                        action: 'deny',
-                    }
-                },
+            console.log(
+                '[MAIN] WEBVIEW ID:',
+                guestContents.id,
             )
 
 
-            /*
-             * ==================================
-             * TELEGRAM NAVIGATION
-             * ==================================
-             */
-
-            guestContents.on(
-                'will-navigate',
-                (
-                    event,
-                    url,
-                ) => {
-                    console.log(
-                        '[WEBVIEW] will-navigate:',
-                        url,
-                    )
-
-
-                    /*
-                     * Telegram остаётся
-                     * внутри WebView.
-                     */
-
-                    if (
-                        url.startsWith(
-                            'https://web.telegram.org/',
-                        )
-                    ) {
-                        return
-                    }
-
-
-                    /*
-                     * Внешние HTTP/HTTPS ссылки
-                     * отправляем ОС.
-                     */
-
-                    if (
-                        isExternalHttpUrl(url)
-                    ) {
-                        event.preventDefault()
-
-                        openExternalUrl(url)
-                    }
-                },
-            )
-
-
-            /*
-             * ==================================
-             * TELEGRAM LOAD EVENTS
-             * ==================================
-             */
-
-            guestContents.on(
-                'did-start-loading',
-                () => {
-                    console.log(
-                        '[WEBVIEW] did-start-loading',
-                    )
-                },
-            )
-
-
-            guestContents.on(
-                'did-stop-loading',
-                () => {
-                    console.log(
-                        '[WEBVIEW] did-stop-loading',
-                    )
-                },
-            )
-
-
-            guestContents.on(
-                'did-finish-load',
-                () => {
-                    console.log(
-                        '[WEBVIEW] did-finish-load',
-                    )
-                },
-            )
-
-
-            /*
-             * ==================================
-             * NAVIGATION START
-             * ==================================
-             */
-
-            guestContents.on(
-                'did-start-navigation',
-                (
-                    _event,
-                    url,
-                    isInPlace,
-                    isMainFrame,
-                ) => {
-                    console.log(
-                        '[WEBVIEW] did-start-navigation:',
-                        {
-                            url,
-                            isInPlace,
-                            isMainFrame,
-                        },
-                    )
-                },
-            )
-
-
-            /*
-             * ==================================
-             * IN-PAGE NAVIGATION
-             * ==================================
-             *
-             * Здесь ничего не отменяем.
-             * Это просто изменение URL внутри
-             * одной страницы.
-             */
-
-            guestContents.on(
-                'did-navigate-in-page',
-                (
-                    _event,
-                    url,
-                    isMainFrame,
-                ) => {
-                    console.log(
-                        '[WEBVIEW] did-navigate-in-page:',
-                        {
-                            url,
-                            isMainFrame,
-                        },
-                    )
-                },
-            )
-
-
-            /*
-             * ==================================
-             * LOAD ERRORS
-             * ==================================
-             */
-
-            guestContents.on(
-                'did-fail-load',
-                (
-                    _event,
-                    errorCode,
-                    errorDescription,
-                    validatedURL,
-                    isMainFrame,
-                ) => {
-                    console.error(
-                        '[WEBVIEW] did-fail-load:',
-                        {
-                            errorCode,
-                            errorDescription,
-                            validatedURL,
-                            isMainFrame,
-                        },
-                    )
-                },
+            console.log(
+                '[MAIN] WEBVIEW URL:',
+                guestContents.getURL(),
             )
         },
     )
 
 
     /*
-     * ======================================
+     * -----------------------------------------------------
      * RENDERER LOADED
-     * ======================================
-     */
+     * -----------------------------------------------------
+ */
 
     win.webContents.on(
         'did-finish-load',
         () => {
+
             console.log(
                 '[MAIN] renderer loaded',
             )
@@ -502,25 +841,44 @@ function createWindow(): void {
 
             win?.webContents.send(
                 'main-process-message',
-                new Date().toLocaleString(),
+                new Date()
+                    .toLocaleString(),
             )
         },
     )
 
 
     /*
-     * ======================================
-     * LOAD APPLICATION
-     * ======================================
-     */
+     * -----------------------------------------------------
+     * CLOSED
+     * -----------------------------------------------------
+ */
+
+    win.on(
+        'closed',
+        () => {
+
+            win = null
+        },
+    )
+
+
+    /*
+     * -----------------------------------------------------
+     * LOAD RENDERER
+     * -----------------------------------------------------
+ */
 
     if (
         VITE_DEV_SERVER_URL
     ) {
+
         void win.loadURL(
             VITE_DEV_SERVER_URL,
         )
+
     } else {
+
         void win.loadFile(
             path.join(
                 RENDERER_DIST,
@@ -532,43 +890,55 @@ function createWindow(): void {
 
 
 /*
- * ==========================================
+ * =========================================================
  * APP READY
- * ==========================================
+ * =========================================================
  */
 
-app.whenReady().then(() => {
-    createWindow()
+app.whenReady().then(
+    () => {
+
+        console.log(
+            '========== ELECTRON APP READY ==========',
+        )
 
 
-    app.on(
-        'activate',
-        () => {
-            if (
-                BrowserWindow
-                    .getAllWindows()
-                    .length === 0
-            ) {
-                createWindow()
-            }
-        },
-    )
-})
+        createWindow()
+
+
+        app.on(
+            'activate',
+            () => {
+
+                if (
+                    BrowserWindow
+                        .getAllWindows()
+                        .length === 0
+                ) {
+
+                    createWindow()
+                }
+            },
+        )
+    },
+)
 
 
 /*
- * ==========================================
+ * =========================================================
  * ALL WINDOWS CLOSED
- * ==========================================
+ * =========================================================
  */
 
 app.on(
     'window-all-closed',
     () => {
+
         if (
             process.platform !==
             'darwin'
         ) {
+
             app.quit()
         }
     },

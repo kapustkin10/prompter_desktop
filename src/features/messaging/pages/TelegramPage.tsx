@@ -68,16 +68,13 @@ export default function TelegramPage({
             null,
         )
 
-
     const webviewInitialized =
         useRef(false)
-
 
     const [history, setHistory] =
         useState<
             TelegramHistoryResult | null
         >(null)
-
 
     const [voices, setVoices] =
         useState<
@@ -88,10 +85,8 @@ export default function TelegramPage({
             >
         >([])
 
-
     const [voiceResults, setVoiceResults] =
         useState<VoiceResult[]>([])
-
 
     const [
         telegramAccount,
@@ -101,10 +96,8 @@ export default function TelegramPage({
             null,
         )
 
-
     const [dumping, setDumping] =
         useState(false)
-
 
     const [error, setError] =
         useState<string | null>(
@@ -116,22 +109,6 @@ export default function TelegramPage({
      * ==========================================
      * TELEGRAM WEBVIEW INITIALIZATION
      * ==========================================
-     *
-     * ВАЖНО:
-     *
-     * Мы намеренно НЕ передаём src
-     * напрямую в JSX.
-     *
-     * Сначала:
-     *
-     *     allowpopups
-     *
-     * Затем:
-     *
-     *     src
-     *
-     * Это нужно, чтобы Electron разрешил
-     * Telegram создавать popup/window request.
      */
 
     useLayoutEffect(() => {
@@ -151,29 +128,12 @@ export default function TelegramPage({
         webviewInitialized.current =
             true
 
-
-        /*
-         * Разрешаем guest WebContents
-         * создавать новые окна.
-         *
-         * Electron перехватит их через
-         * setWindowOpenHandler()
-         * в main process.
-         */
-
-        webview.setAttribute(
-            'allowpopups',
-            '',
+        console.log(
+            '[TELEGRAM] initializing webview',
         )
-
-
-        /*
-         * Теперь запускаем Telegram.
-         */
 
         webview.src =
             TELEGRAM_URL
-
 
         console.log(
             '[TELEGRAM] webview initialized',
@@ -196,10 +156,51 @@ export default function TelegramPage({
         }
 
 
+        console.log(
+            '[TELEGRAM] webview element:',
+            webview,
+        )
+
+        console.log(
+            '[TELEGRAM] webview isConnected:',
+            webview.isConnected,
+        )
+
+
         const handleDomReady = () => {
             console.log(
                 '[TELEGRAM] dom-ready',
             )
+
+            /*
+             * ВАЖНО:
+             *
+             * getWebContentsId() вызывается
+             * только после dom-ready.
+             *
+             * IPC telegram-webview-ready
+             * больше НЕ отправляем.
+             *
+             * Main process получает guest
+             * через did-attach-webview.
+             */
+
+            try {
+                const id =
+                    webview.getWebContentsId()
+
+                console.log(
+                    '[TELEGRAM] WEBVIEW CONTENTS ID:',
+                    id,
+                )
+            } catch (
+                domError
+                ) {
+                console.error(
+                    '[TELEGRAM] getWebContentsId failed:',
+                    domError,
+                )
+            }
         }
 
 
@@ -246,6 +247,7 @@ export default function TelegramPage({
                 {
                     url:
                     navigationEvent.url,
+
                     isMainFrame:
                     navigationEvent.isMainFrame,
                 },
@@ -268,30 +270,25 @@ export default function TelegramPage({
             handleDomReady,
         )
 
-
         webview.addEventListener(
             'did-start-loading',
             handleDidStartLoading,
         )
-
 
         webview.addEventListener(
             'did-stop-loading',
             handleDidStopLoading,
         )
 
-
         webview.addEventListener(
             'did-navigate',
             handleDidNavigate,
         )
 
-
         webview.addEventListener(
             'did-navigate-in-page',
             handleDidNavigateInPage,
         )
-
 
         webview.addEventListener(
             'did-fail-load',
@@ -341,6 +338,7 @@ export default function TelegramPage({
 
     const loadTelegramAccount =
         useCallback(async () => {
+
             const webview =
                 webviewRef.current
 
@@ -410,6 +408,7 @@ export default function TelegramPage({
 
     const handleParse =
         useCallback(async () => {
+
             const webview =
                 webviewRef.current
 
@@ -421,7 +420,6 @@ export default function TelegramPage({
                 return
             }
 
-
             setHistory(null)
             setVoices([])
             setVoiceResults([])
@@ -430,6 +428,7 @@ export default function TelegramPage({
 
 
             try {
+
                 /*
                  * ACCOUNT
                  */
@@ -496,13 +495,15 @@ export default function TelegramPage({
                  * DOWNLOAD VOICES
                  */
 
-                const results: VoiceResult[] =
+                const results:
+                    VoiceResult[] =
                     []
 
 
                 for (
                     const voice of parsedVoices
                     ) {
+
                     console.log(
                         '========== VOICE DOWNLOAD ==========',
                     )
@@ -514,6 +515,7 @@ export default function TelegramPage({
 
 
                     try {
+
                         const downloaded =
                             await downloadTelegramVoice(
                                 webview,
@@ -547,7 +549,8 @@ export default function TelegramPage({
 
 
                         results.push({
-                            id: voice.id,
+                            id:
+                            voice.id,
 
                             duration:
                                 downloaded.duration ||
@@ -560,9 +563,11 @@ export default function TelegramPage({
                             error:
                             downloaded.error,
                         })
+
                     } catch (
                         voiceError
                         ) {
+
                         const message =
                             voiceError instanceof
                             Error
@@ -580,7 +585,8 @@ export default function TelegramPage({
 
 
                         results.push({
-                            id: voice.id,
+                            id:
+                            voice.id,
 
                             duration:
                                 voice.duration ||
@@ -608,9 +614,11 @@ export default function TelegramPage({
                 setHistory(
                     result,
                 )
+
             } catch (
                 caughtError
                 ) {
+
                 console.error(
                     'Не удалось распарсить Telegram:',
                     caughtError,
@@ -625,9 +633,14 @@ export default function TelegramPage({
                             caughtError,
                         ),
                 )
+
             } finally {
-                setDumping(false)
+
+                setDumping(
+                    false,
+                )
             }
+
         }, [
             loadTelegramAccount,
         ])
@@ -669,15 +682,19 @@ export default function TelegramPage({
      * ==========================================
      */
 
-    const agentContext: AgentContext = {
-        messenger: 'telegram',
+    const agentContext:
+        AgentContext = {
+
+        messenger:
+            'telegram',
 
         chat: {
             id:
                 telegramAccount?.id?.toString() ??
                 'telegram-chat',
 
-            title: 'Telegram',
+            title:
+                'Telegram',
         },
 
         messages:
@@ -720,14 +737,21 @@ export default function TelegramPage({
 
     return (
         <div className="telegram-page">
+
             <div className="telegram-page__content">
 
                 <div className="telegram-page__web">
+
                     <webview
-                        ref={webviewRef}
+                        ref={
+                            webviewRef
+                        }
+
                         className="telegram-page__browser"
+
                         partition="persist:telegram"
                     />
+
                 </div>
 
 
@@ -738,15 +762,18 @@ export default function TelegramPage({
                         <div className="telegram-page__panel-header">
 
                             <div>
+
                                 <div className="telegram-page__panel-title">
                                     Telegram
                                 </div>
+
 
                                 {accountName && (
                                     <div className="telegram-page__account">
                                         {accountName}
                                     </div>
                                 )}
+
                             </div>
 
 
@@ -754,10 +781,13 @@ export default function TelegramPage({
 
                                 <button
                                     type="button"
+
                                     className="telegram-page__button telegram-page__button--secondary"
+
                                     onClick={
                                         clearMessages
                                     }
+
                                     disabled={
                                         dumping ||
                                         (
@@ -772,10 +802,13 @@ export default function TelegramPage({
 
                                 <button
                                     type="button"
+
                                     className="telegram-page__button"
+
                                     onClick={
                                         handleParse
                                     }
+
                                     disabled={
                                         dumping
                                     }
@@ -817,6 +850,7 @@ export default function TelegramPage({
                                                 key={
                                                     voice.id
                                                 }
+
                                                 className="telegram-page__voice"
                                             >
 
@@ -835,13 +869,13 @@ export default function TelegramPage({
                                                     {voice.duration >
                                                         0 && (
                                                             <span>
-                                                                {
-                                                                    voice.duration.toFixed(
-                                                                        2,
-                                                                    )
-                                                                }
+                                                            {
+                                                                voice.duration.toFixed(
+                                                                    2,
+                                                                )
+                                                            }
                                                                 с
-                                                            </span>
+                                                        </span>
                                                         )}
 
                                                 </div>
@@ -937,6 +971,7 @@ export default function TelegramPage({
                 </div>
 
             </div>
+
         </div>
     )
 }
